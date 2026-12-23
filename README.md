@@ -1,5 +1,5 @@
 <h1 align="center">Hi 👋, I'm Ritaban Mitra</h1>
-<h3 align="center">ML Systems & Inference Runtime Engineer &nbsp;|&nbsp; KV-Cache Optimization • Low-Bit Runtimes • Multi-GPU Serving</h3>
+<h3 align="center">I make large AI models run faster and use less GPU memory.</h3>
 
 <p align="center">
   <a href="mailto:ritabanmitra709@gmail.com">
@@ -16,8 +16,12 @@
   </a>
 </p>
 
-### Languages & Inference Stack
+### What I Build
+* **Smaller Memory Footprints:** I design ways for AI models to forget less important context without losing accuracy—cutting active GPU memory by **48.2%** (`SCLP`) so bigger models fit on smaller hardware.
+* **Faster Multi-Turn AI:** I build scheduling runtimes (`adapt-runtime`) that stop AI servers from wasting time reloading memory while agents pause to use tools.
+* **Open-Source Infrastructure:** I contribute performance and memory fixes directly to the engines people actually run AI on—**PyTorch, TorchTitan, vLLM, Apple MLX, and Ollama**.
 
+### Languages & Inference Stack
 <p align="left">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
@@ -30,7 +34,6 @@
   <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 </p>
-
 
 ### Ecosystem & Open Source Contributions:
 
