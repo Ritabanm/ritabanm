@@ -2,26 +2,15 @@
 <h3 align="center">I make large AI models run faster and use less GPU memory.</h3>
 
 <p align="center">
-  <a href="mailto:ritabanmitra709@gmail.com">
-    <img src="https://img.shields.io/badge/Email-ritabanmitra709%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&hl=en">
-    <img src="https://img.shields.io/badge/Google_Scholar-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
-  </a>
-  <a href="https://orcid.org/YOUR-ORCID-HERE">
-    <img src="https://img.shields.io/badge/ORCID-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID" />
-  </a>
-  <a href="https://linkedin.com/in/YOUR-LINKEDIN-HERE">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
+  <a href="mailto:ritabanmitra709@gmail.com"><img src="https://img.shields.io/badge/Email-ritabanmitra709%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>&nbsp;
 </p>
 
 ### What I Build
-* **Smaller Memory Footprints:** I design ways for AI models to forget less important context without losing accuracy—cutting active GPU memory by **48.2%** (`SCLP`) so bigger models fit on smaller hardware.
-* **Faster Multi-Turn AI:** I build scheduling runtimes (`adapt-runtime`) that stop AI servers from wasting time reloading memory while agents pause to use tools.
-* **Open-Source Infrastructure:** I contribute performance and memory fixes directly to the engines people actually run AI on—**PyTorch, TorchTitan, vLLM, Apple MLX, and Ollama**.
+* **AI Inference Serving:** Designing low-latency, high-throughput serving runtimes, prefix-aware routing, and KV-cache lifecycle policies for production LLM and multi-turn agent workloads.
+* **Hardware–Software Co-Design:** Aligning model memory layouts, sub-4-bit quantization, and runtime scheduling directly with GPU/CPU memory hierarchies so larger models run efficiently on tighter hardware budgets.
+* **Kernel-Level Optimization:** Writing and benchmarking custom **CUDA** and **Triton** kernels to reduce attention overhead, improve memory coalescing, and lower tail latency across modern GPUs.
 
-### Languages & Inference Stack
+### Core Stack
 <p align="left">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
@@ -34,7 +23,6 @@
   <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 </p>
-
 ### Ecosystem & Open Source Contributions:
 
 <p align="left">
