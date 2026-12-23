@@ -3,7 +3,7 @@
 
 I work on making large AI models run faster and use less memory across datacenter and edge hardware. My focus sits at the boundary between serving runtimes, memory hierarchies, and custom GPU kernels.
 
-[Email](mailto:ritabanmitra709@gmail.com) · [Google Scholar](https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&hl=en) · [ORCID](https://orcid.org/YOUR-ORCID-HERE) · [LinkedIn](https://linkedin.com/in/YOUR-LINKEDIN-HERE)
+[Email](mailto:ritabanmitra709@gmail.com) · [Google Scholar](https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0003-3415-5561) · [LinkedIn](https://www.linkedin.com/in/ritabanmitra/)
 
 ---
 
