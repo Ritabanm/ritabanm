@@ -1,58 +1,18 @@
-<h1 align="center">Hi 👋, I'm Ritaban Mitra</h1>
-<h3 align="center">I make large AI models run faster and use less GPU memory.</h3>
+### Ritaban Mitra
+**ML Systems Engineer & Prospective Ph.D. Student**
 
-<p align="center">
-  <a href="mailto:ritabanmitra709@gmail.com"><img src="https://img.shields.io/badge/Email-ritabanmitra709%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>&nbsp;
-</p>
+I work on making large AI models run faster and use less memory across datacenter and edge hardware. My focus sits at the boundary between serving runtimes, memory hierarchies, and custom GPU kernels.
 
-### What I Build
-* **AI Inference Serving:** Designing low-latency, high-throughput serving runtimes, prefix-aware routing, and KV-cache lifecycle policies for production LLM and multi-turn agent workloads.
-* **Hardware–Software Co-Design:** Aligning model memory layouts, sub-4-bit quantization, and runtime scheduling directly with GPU/CPU memory hierarchies so larger models run efficiently on tighter hardware budgets.
-* **Kernel-Level Optimization:** Writing and benchmarking custom **CUDA** and **Triton** kernels to reduce attention overhead, improve memory coalescing, and lower tail latency across modern GPUs.
+[Email](mailto:ritabanmitra709@gmail.com) · [Google Scholar](https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&hl=en) · [ORCID](https://orcid.org/YOUR-ORCID-HERE) · [LinkedIn](https://linkedin.com/in/YOUR-LINKEDIN-HERE)
+
+---
+
+### Research & Engineering Focus
+* **AI Inference Serving:** Low-latency serving runtimes, prefix-aware routing, and KV-cache lifecycle management for multi-turn LLM and agent workloads.
+* **Hardware–Software Co-Design:** Sub-4-bit quantization, memory layout alignment, and runtime scheduling tuned for GPU/CPU memory hierarchies.
+* **Kernel-Level Optimization:** Custom **CUDA** and **Triton** kernels for reducing attention overhead, improving memory coalescing, and lowering tail latency.
+
+*(Web utilities and small developer tools are available in my repositories list.)*
 
 ### Core Stack
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA" />
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/Triton-000000?style=for-the-badge&logo=openai&logoColor=white" alt="Triton" />
-  <img src="https://img.shields.io/badge/vLLM-1E1E1E?style=for-the-badge" alt="vLLM" />
-  <img src="https://img.shields.io/badge/SGLang-1E1E1E?style=for-the-badge" alt="SGLang" />
-  <img src="https://img.shields.io/badge/Apple_MLX-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Apple MLX" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-</p>
-### Ecosystem & Open Source Contributions:
-
-<p align="left">
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />&nbsp;
-  <img src="https://img.shields.io/badge/Apple_MLX-000000?style=flat-square&logo=apple&logoColor=white" alt="MLX" />&nbsp;
-  <img src="https://img.shields.io/badge/vLLM-1A56DB?style=flat-square&logo=fastapi&logoColor=white" alt="vLLM" />&nbsp;
-  <img src="https://img.shields.io/badge/NVIDIA-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="NVIDIA" />&nbsp;
-</p>
-
-### 🛠️ Featured Open Source Tools & Deployed Apps:
-
-| Project | Description | Live Demo / App | Stack |
-| :--- | :--- | :--- | :--- |
-| [**SynthArch-RL**](https://github.com/Ritabanm/SynthArch-RL) | Browser-native Q-Learning agent optimizing system architecture under SLA constraints | [🚀 **Launch App**](https://ritabanm.github.io/SynthArch-RL/) | `JavaScript` `RL` |
-| [**DevSecops-toolkit**](https://github.com/Ritabanm/DevSecops-toolkit) | Developer security CLI for automated vulnerability detection and CI/CD gating | [🚀 **Launch App**](https://ritabanm.github.io/DevSecops-toolkit/) | `Node.js` `Security` |
-| [**texit-pdf**](https://github.com/Ritabanm/texit-pdf) | Privacy-first Markdown to LaTeX vector PDF typesetting engine in WebAssembly | [🚀 **Launch App**](https://ritabanm.github.io/texit-pdf/) | `JavaScript` `WASM` |
-| [**NexusCSV**](https://github.com/Ritabanm/NexusCSV) | Private in-browser tool transforming flat CSV spreadsheets into nested JSON | [🚀 **Launch App**](https://ritabanm.github.io/NexusCSV/) | `JavaScript` `JSON` |
-| [**Spectrum**](https://github.com/Ritabanm/Spectrum) | Upload images, extract color palettes, and generate CSS/Tailwind tokens | [🚀 **Launch App**](https://ritabanm.github.io/Spectrum/) | `JavaScript` `Canvas` |
-| [**Responsive-multiview**](https://github.com/Ritabanm/Responsive-multiview) | Multi-device viewport responsive design suite for testing web apps simultaneously | [🚀 **Launch App**](https://ritabanm.github.io/Responsive-multiview/) | `JavaScript` `Responsive` |
-| [**PolicyBatch**](https://github.com/Ritabanm/PolicyBatch) | Privacy Policy and legal compliance terms generator for indie developers | [🚀 **Launch App**](https://ritabanm.github.io/PolicyBatch/) | `JavaScript` `Compliance` |
-| [**stellar-invoice**](https://github.com/Ritabanm/stellar-invoice) | Client-side invoice and receipt generator with real-time tax calculation and PDF export | [🚀 **Launch App**](https://ritabanm.github.io/stellar-invoice/) | `JavaScript` `PDF` |
-| [**pomodoro-timer**](https://github.com/Ritabanm/pomodoro-timer) | Focus timer with timestamped session logs and productivity tracking | [🚀 **Launch App**](https://ritabanm.github.io/pomodoro-timer/) | `JavaScript` `Productivity` |
-| [**modern-ai-infra**](https://github.com/Ritabanm/modern-ai-infra) | Distributed scaling harness benchmarking 70B+ LLMs across multi-GPU nodes | [CLI & Harness](https://github.com/Ritabanm/modern-ai-infra) | `PyTorch` `CUDA` |
-| [**adapt-iq**](https://github.com/Ritabanm/adapt-iq) | Cognitive flexibility benchmark for Google DeepMind &times; Kaggle AGI Challenge | [Benchmark](https://github.com/Ritabanm/adapt-iq) | `Python` `Benchmark` |
-| [**OpenAI-Agent-Security**](https://github.com/Ritabanm/OpenAI-Agent-Security) | Threat simulation framework and sandboxing for autonomous agent tool loops | [Sandboxing](https://github.com/Ritabanm/OpenAI-Agent-Security) | `Python` `AST` |
-| [**Hardware-programming-C**](https://github.com/Ritabanm/Hardware-programming-C) | Bare-metal register-level peripheral drivers for ARM Cortex-M microcontrollers | [C Drivers](https://github.com/Ritabanm/Hardware-programming-C) | `C` `Bare-Metal` |
-
-<br/>
-
-<p align="center">
-  <img src="https://github-readme-stats-fast.vercel.app/api?username=Ritabanm&show_icons=true&theme=tokyonight&hide_border=true&hide_rank=true&hide=stars" height="150" alt="GitHub Stats" />
-  <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Ritabanm&layout=compact&theme=tokyonight&hide_border=true&hide=jupyter%20notebook,html,css" height="150" alt="Top Languages" />
-</p>
+`Python` · `C++` · `CUDA` · `Triton` · `PyTorch` · `vLLM` · `SGLang` · `Apple MLX` · `Linux` · `Docker`
