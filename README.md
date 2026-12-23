@@ -36,11 +36,6 @@
   <img src="https://img.shields.io/badge/Apple_MLX-000000?style=flat-square&logo=apple&logoColor=white" alt="MLX" />&nbsp;
   <img src="https://img.shields.io/badge/vLLM-1A56DB?style=flat-square&logo=fastapi&logoColor=white" alt="vLLM" />&nbsp;
   <img src="https://img.shields.io/badge/NVIDIA-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="NVIDIA" />&nbsp;
-  <img src="https://img.shields.io/badge/Mistral_AI-FF7000?style=flat-square&logoColor=white" alt="Mistral" />&nbsp;
-  <img src="https://img.shields.io/badge/Meta_FAIR-0668E1?style=flat-square&logo=meta&logoColor=white" alt="Meta" />&nbsp;
-  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" />&nbsp;
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes" />&nbsp;
-  <img src="https://img.shields.io/badge/Datadog-632CA6?style=flat-square&logo=datadog&logoColor=white" alt="Datadog" />
 </p>
 
 ### 🛠️ Featured Open Source Tools & Deployed Apps:
