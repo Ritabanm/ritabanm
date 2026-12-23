@@ -1,5 +1,5 @@
 ### Ritaban Mitra
-**ML Systems Engineer & Prospective Ph.D. Student**
+**ML Systems Engineer**
 
 I work on making large AI models run faster and use less memory across datacenter and edge hardware. My focus sits at the boundary between serving runtimes, memory hierarchies, and custom GPU kernels.
 
