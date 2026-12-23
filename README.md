@@ -12,7 +12,5 @@ I work on making large AI models run faster and use less memory across datacente
 * **Hardware–Software Co-Design:** Sub-4-bit quantization, memory layout alignment, and runtime scheduling tuned for GPU/CPU memory hierarchies.
 * **Kernel-Level Optimization:** Custom **CUDA** and **Triton** kernels for reducing attention overhead, improving memory coalescing, and lowering tail latency.
 
-*(Web utilities and small developer tools are available in my repositories list.)*
-
 ### Core Stack
 `Python` · `C++` · `CUDA` · `Triton` · `PyTorch` · `vLLM` · `SGLang` · `Apple MLX` · `Linux` · `Docker`
