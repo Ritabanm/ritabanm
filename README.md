@@ -1,27 +1,35 @@
-<h1 align="center">Hi 👋, I'm Ritaban</h1>
-<h3 align="center">Systems for Agentic AI & High-Performance Inference</h3>
+<h1 align="center">Hi 👋, I'm Ritaban Mitra</h1>
+<h3 align="center">ML Systems & Inference Runtime Engineer &nbsp;|&nbsp; KV-Cache Optimization • Low-Bit Runtimes • Multi-GPU Serving</h3>
 
-🔧 Upstream & Open-Source Infra: Contributing runtime and memory optimizations to PyTorch, TorchTitan, vLLM, Apple MLX, and Ollama across Python, C++, CUDA, and Triton.
+<p align="center">
+  <a href="mailto:ritabanmitra709@gmail.com">
+    <img src="https://img.shields.io/badge/Email-ritabanmitra709%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <a href="https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&hl=en">
+    <img src="https://img.shields.io/badge/Google_Scholar-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
+  </a>
+  <a href="https://orcid.org/YOUR-ORCID-HERE">
+    <img src="https://img.shields.io/badge/ORCID-A6CE39?style=for-the-badge&logo=orcid&logoColor=white" alt="ORCID" />
+  </a>
+  <a href="https://linkedin.com/in/YOUR-LINKEDIN-HERE">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+</p>
 
-⚡ Inference Memory & Speculative Decoding: Building custom KV-cache management primitives (SCLP — 48.2% active KV-cache reduction and +12.7% acceptance rate across A40/A100/H100) and tiered sub-4-bit quantized runtimes (adapt-runtime).
-
-📊 Multi-GPU Serving & Benchmarking: Designing reproducible prefix-aware routing and kernel-level benchmarks against vLLM, SGLang, and multi-turn agentic workloads (SWE-bench / GAIA) with raw multi-GPU logs
-
-### Connect with me:
-
-<a href="mailto:ritabanmitra709@gmail.com">
-  <img src="https://img.shields.io/badge/ritabanmitra709%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-</a>
-
-### Languages and Core Tools:
+### Languages & Inference Stack
 
 <p align="left">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="38" height="38"/>&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="38" height="38"/>&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg" alt="Swift" width="38" height="38"/>&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rust/rust-original.svg" alt="Rust" width="38" height="38"/>&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" alt="Go" width="38" height="38"/>&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pytorch/pytorch-original.svg" alt="PyTorch" width="38" height="38"/>&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
+  <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="CUDA" />
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/Triton-000000?style=for-the-badge&logo=openai&logoColor=white" alt="Triton" />
+  <img src="https://img.shields.io/badge/vLLM-1E1E1E?style=for-the-badge" alt="vLLM" />
+  <img src="https://img.shields.io/badge/SGLang-1E1E1E?style=for-the-badge" alt="SGLang" />
+  <img src="https://img.shields.io/badge/Apple_MLX-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Apple MLX" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+</p>
 
 
 ### Ecosystem & Open Source Contributions:
