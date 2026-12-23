@@ -1,9 +1,11 @@
 <h1 align="center">Hi 👋, I'm Ritaban</h1>
 <h3 align="center">Systems for Agentic AI & High-Performance Inference</h3>
 
-- 🔭 Working on **distributed inference, multi-GPU scaling, and GPU memory hierarchies**
-- ⚡ Benchmarking **communication-compute overlap, 3D parallelism, and custom Triton kernels**
-- 🛡️ Developing benchmarks for **adversarial agent security and cognitive flexibility in frontier models**
+🔧 Upstream & Open-Source Infra: Contributing runtime and memory optimizations to PyTorch, TorchTitan, vLLM, Apple MLX, and Ollama across Python, C++, CUDA, and Triton.
+
+⚡ Inference Memory & Speculative Decoding: Building custom KV-cache management primitives (SCLP — 48.2% active KV-cache reduction and +12.7% acceptance rate across A40/A100/H100) and tiered sub-4-bit quantized runtimes (adapt-runtime).
+
+📊 Multi-GPU Serving & Benchmarking: Designing reproducible prefix-aware routing and kernel-level benchmarks against vLLM, SGLang, and multi-turn agentic workloads (SWE-bench / GAIA) with raw multi-GPU logs
 
 ### Connect with me:
 
