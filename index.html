@@ -22,7 +22,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=5.1">
+  <link rel="stylesheet" href="style.css?v=5.2">
 </head>
 
 <body>
@@ -187,27 +187,73 @@
 
       <div class="ecosystem-grid">
         <div class="eco-item">
-          <div class="eco-name">vLLM &amp; TensorRT-LLM</div>
+          <div class="eco-head">
+            <span class="eco-logos">
+              <svg class="eco-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+            </span>
+            <div class="eco-name">vLLM &amp; TensorRT-LLM</div>
+          </div>
           <div class="eco-desc">Paged KV-cache allocators, speculative verification, and serving throughput</div>
         </div>
         <div class="eco-item">
-          <div class="eco-name">PyTorch &amp; TorchTitan</div>
+          <div class="eco-head">
+            <span class="eco-logos">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/pytorch" alt="PyTorch" width="16" height="16"
+                loading="lazy">
+            </span>
+            <div class="eco-name">PyTorch &amp; TorchTitan</div>
+          </div>
           <div class="eco-desc">3D parallelism, FSDP2, 1F1B pipeline schedules, and comm&ndash;compute overlap</div>
         </div>
         <div class="eco-item">
-          <div class="eco-name">Triton &amp; CUDA</div>
+          <div class="eco-head">
+            <span class="eco-logos">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/nvidia" alt="NVIDIA CUDA" width="16" height="16"
+                loading="lazy">
+            </span>
+            <div class="eco-name">Triton &amp; CUDA</div>
+          </div>
           <div class="eco-desc">Fused LayerNorm/RoPE kernels and block-masked sparse attention primitives</div>
         </div>
         <div class="eco-item">
-          <div class="eco-name">Apple MLX &amp; Ollama</div>
+          <div class="eco-head">
+            <span class="eco-logos">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/apple" alt="Apple" width="16" height="16"
+                loading="lazy">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/ollama" alt="Ollama" width="16" height="16"
+                loading="lazy">
+            </span>
+            <div class="eco-name">Apple MLX &amp; Ollama</div>
+          </div>
           <div class="eco-desc">Unified-memory local inference runtimes and quantized edge serving</div>
         </div>
         <div class="eco-item">
-          <div class="eco-name">NVIDIA &amp; Meta FAIR</div>
+          <div class="eco-head">
+            <span class="eco-logos">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/meta" alt="Meta" width="16" height="16"
+                loading="lazy">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/nvidia" alt="NVIDIA" width="16" height="16"
+                loading="lazy">
+            </span>
+            <div class="eco-name">NVIDIA &amp; Meta FAIR</div>
+          </div>
           <div class="eco-desc">Nsight Systems/Compute profiling and distributed GPU cluster benchmarks</div>
         </div>
         <div class="eco-item">
-          <div class="eco-name">Kubernetes &amp; Linux</div>
+          <div class="eco-head">
+            <span class="eco-logos">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/kubernetes" alt="Kubernetes" width="16" height="16"
+                loading="lazy">
+              <img class="eco-logo" src="https://cdn.simpleicons.org/linux" alt="Linux" width="16" height="16"
+                loading="lazy">
+            </span>
+            <div class="eco-name">Kubernetes &amp; Linux</div>
+          </div>
           <div class="eco-desc">Multi-node GPU orchestration, eBPF telemetry, and container runtimes</div>
         </div>
       </div>
