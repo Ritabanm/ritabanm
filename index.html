@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ritaban Mitra — ML Systems Researcher &amp; Engineer</title>
+  <title>Ritaban Mitra | ML Systems</title>
   <meta name="description"
-    content="Ritaban Mitra — Machine learning systems researcher and engineer focused on memory-aware, storage-aware, and fault-tolerant LLM inference runtimes.">
+    content="Ritaban Mitra: LLM inference runtimes, KV-cache memory management, GPU kernels, and distributed systems.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,8 +81,8 @@
       </div>
 
       <p class="bio">
-        Researching and building memory-aware, storage-aware, and fault-tolerant LLM inference runtimes. Focused on
-        KV-cache memory hierarchies, speculative execution, custom GPU kernels, and distributed multi-GPU scaling.
+        I work on LLM inference runtimes, with a focus on memory, storage, and fault tolerance. Most of my time goes
+        into KV-cache layouts, speculative decoding, custom GPU kernels, and multi-GPU scaling.
       </p>
     </section>
 
@@ -124,9 +124,8 @@
           </div>
           <p class="paper-authors"><strong>Ritaban Mitra</strong></p>
           <p class="paper-takeaway">
-            Introduces an in-place sub-block validity mask for KV-cache management in speculative decoding, eliminating
-            coarse block eviction and intra-cache fragmentation while preserving exact draft&ndash;target tensor
-            coordinates.
+            Uses an in-place sub-block validity mask to cut KV-cache memory during speculative decoding without
+            evicting whole blocks or shifting draft and target token indices.
           </p>
           <div class="metrics-row">
             <span class="metric-chip">&minus;48.2% Active KV Memory (4k&ndash;16k)</span>
@@ -152,12 +151,11 @@
             <span class="badge">IOS Press &middot; 2022</span>
           </div>
           <p class="paper-authors">
-            <strong>Ritaban Mitra</strong>, T. Rajendran &mdash;
-            <em>Advances in Parallel Computing Algorithms, Tools and Paradigms</em>, Vol. 41, pp. 530&ndash;536
+            <strong>Ritaban Mitra</strong>, T. Rajendran.
+            <em>Advances in Parallel Computing Algorithms, Tools and Paradigms</em>, Vol. 41, pp. 530-536
           </p>
           <p class="paper-takeaway">
-            Evaluates parallelized ensemble decision trees against support vector machine kernels on high-dimensional
-            clinical diagnostics under parallel compute constraints.
+            Compares parallelized Random Forest ensembles against SVMs on clinical stroke prediction data.
           </p>
           <div class="metrics-row">
             <span class="metric-chip">94.61% vs 93.91% Accuracy</span>
@@ -204,7 +202,7 @@
             </span>
             <div class="eco-name">PyTorch &amp; TorchTitan</div>
           </div>
-          <div class="eco-desc">3D parallelism, FSDP2, 1F1B pipeline schedules, and comm&ndash;compute overlap</div>
+          <div class="eco-desc">3D parallelism, FSDP2, 1F1B pipeline schedules, and comm/compute overlap</div>
         </div>
         <div class="eco-item">
           <div class="eco-head">
@@ -271,8 +269,8 @@
               </h3>
             </div>
             <p class="sys-desc">
-              Budget-aware multimodal incident and telemetry triage runtime using prefix caching, &lt;200K context
-              chunking, and dynamic minimal-to-max reasoning escalation.
+              Multimodal incident and telemetry triage runtime built with prefix caching, &lt;200K context chunking,
+              and dynamic reasoning budgets.
             </p>
           </div>
           <div class="sys-footer">
@@ -299,9 +297,8 @@
               </h3>
             </div>
             <p class="sys-desc">
-              Distributed LLM scaling harness benchmarking 70B+ parameter partitioning across multi-GPU nodes:
-              AllReduce/AllGather overlap, 1F1B pipeline bubble minimization, and custom fused Triton LayerNorm and RoPE
-              kernels.
+              Multi-GPU benchmarking harness for 70B+ LLM scaling, covering AllReduce/AllGather overlap, 1F1B pipeline
+              schedules, and fused Triton LayerNorm and RoPE kernels.
             </p>
           </div>
           <div class="sys-footer">
@@ -327,8 +324,8 @@
               </h3>
             </div>
             <p class="sys-desc">
-              Browser-native reinforcement learning system architecture planner that models distributed service
-              topologies as a Markov Decision Process to optimize SLA latency vs. infrastructure cost in real time.
+              In-browser reinforcement learning tool for planning distributed system architectures, trading off latency
+              SLAs against hosting cost in real time.
             </p>
           </div>
           <div class="sys-footer">
@@ -355,8 +352,8 @@
               </h3>
             </div>
             <p class="sys-desc">
-              Cross-embodiment generalization harness and batched action-token inference latency profiler for
-              Vision-Language-Action (VLA) policies evaluated on BridgeData across visual domain shifts.
+              Evaluation harness and batched inference latency profiler for Vision-Language-Action (VLA) policies across
+              BridgeData environments.
             </p>
           </div>
           <div class="sys-footer">
@@ -380,8 +377,8 @@
               </h3>
             </div>
             <p class="sys-desc">
-              Local, privacy-first Markdown typesetting engine that compiles documents and mathematical notation into
-              LaTeX-style vector PDFs entirely client-side in the browser via WebAssembly.
+              Local, browser-only Markdown editor that compiles math and prose into LaTeX-style vector PDFs using
+              WebAssembly.
             </p>
           </div>
           <div class="sys-footer">
@@ -406,9 +403,8 @@
               </h3>
             </div>
             <p class="sys-desc">
-              Bare-metal register-level peripheral driver library for ARM Cortex-M microcontrollers implementing
-              memory-mapped I/O, DMA controllers, GPIO/UART/SPI drivers, and interrupt service routines without HAL
-              overhead.
+              Bare-metal C driver library for ARM Cortex-M microcontrollers covering memory-mapped GPIO, UART, SPI, DMA,
+              timers, and ISRs without a HAL.
             </p>
           </div>
           <div class="sys-footer">
@@ -430,7 +426,7 @@
     <section id="cv" class="section">
       <div class="section-header">
         <h2>CV</h2>
-        <a href="mailto:ritabanmitra709@gmail.com?subject=CV%20Request%20%E2%80%94%20Ritaban%20Mitra"
+        <a href="mailto:ritabanmitra709@gmail.com?subject=CV%20Request%20-%20Ritaban%20Mitra"
           class="btn btn-primary">Request CV (PDF)</a>
       </div>
 
