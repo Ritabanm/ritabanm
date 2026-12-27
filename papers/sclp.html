@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference — Ritaban Mitra</title>
+  <meta name="description"
+    content="Speculative Cache Line Puncturing (SCLP): a fine-grained in-place runtime memory-management primitive for speculative LLM inference.">
+
+  <!-- Google Scholar / Highwire Press Indexing Metadata -->
+  <meta name="citation_title" content="Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference">
+  <meta name="citation_author" content="Mitra, Ritaban">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_pdf_url" content="https://ritabanm.github.io/ritabanm/papers/sclp.pdf">
+  <meta name="citation_abstract_html_url" content="https://ritabanm.github.io/ritabanm/papers/sclp.html">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v=4.1">
+</head>
+
+<body>
+  <main class="page">
+    <div class="header-top" style="margin-bottom: 1.25rem;">
+      <p class="links" style="margin: 0;"><a href="../">&larr; Back to Ritaban Mitra</a></p>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
+    </div>
+
+    <header class="header">
+      <h1>Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference</h1>
+      <p class="subtitle">
+        <strong>Ritaban Mitra</strong><br>
+        Preprint &middot; December 2026
+      </p>
+
+      <nav class="links" aria-label="Paper links">
+        <a href="sclp.pdf"><strong>[PDF]</strong></a>
+        <span class="sep">/</span>
+        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Gs8GtAUAAAAJ&citation_for_view=Gs8GtAUAAAAJ:Tyk-4Ss8FVUC"
+          target="_blank" rel="noopener noreferrer">[Google Scholar]</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Abstract</h2>
+      <p>
+        Long-context speculative inference frequently suffers from severe memory bottlenecks caused by rapidly
+        expanding Key-Value (KV) cache footprints. Existing eviction and quantization strategies often introduce
+        intra-cache fragmentation or disrupt token-index alignment between draft and target models. In this paper, we
+        introduce <strong>Speculative Cache Line Puncturing (SCLP)</strong>, a fine-grained runtime memory-management
+        primitive tailored for speculative execution. Rather than evicting coarse blocks or reallocating memory, SCLP
+        applies an in-place sub-block validity mask to deactivate redundant attention states while strictly preserving
+        underlying tensor layouts and positional coordinate systems.
+      </p>
+      <p>
+        We evaluate SCLP using the Qwen-2.5 architecture (7B target with 1.5B draft) across three distinct hardware
+        tiers (NVIDIA A40, A100 SXM 80GB, and H100 SXM 80GB) using 500-sample evaluations across 5 independent random
+        seeds (2,500 cumulative evaluation prompts per benchmark). On short-context conversational flows (ShareGPT),
+        SCLP maintains low kernel overhead and yields an acceptance rate improvement of 53.2% vs. 42.9% (+10.3%,
+        <em>p</em> &lt; 0.001) while leaving short-context memory unperturbed; on long-context retrieval workloads
+        (RULER, 4k&ndash;16k tokens), SCLP achieves a sustained 48.2% reduction in active KV cache memory (0.334 GB vs.
+        0.651 GB per sequence at 4k context), preserves lossless target-distribution fidelity (&Delta;PPL &lt; 0.02),
+        and delivers a +12.7% boost in speculative acceptance rate (61.5% vs. 48.8%, <em>p</em> &lt; 0.001), nearly
+        doubling the analytical upper bound on concurrent serving batch capacity under fixed VRAM constraints.
+      </p>
+    </section>
+
+    <section>
+      <h2>BibTeX</h2>
+      <pre class="bibtex">@misc{mitra2026sclp,
+  title  = {Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference},
+  author = {Mitra, Ritaban},
+  year   = {2026},
+  month  = {12},
+  url    = {https://ritabanm.github.io/ritabanm/papers/sclp.pdf}
+}</pre>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <a href="../">Ritaban Mitra</a> &middot; <a href="mailto:ritabanmitra709@gmail.com">ritabanmitra709@gmail.com</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? 'Light' : 'Dark';
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+        }
+        sync();
+      });
+    })();
+  </script>
+</body>
+
+</html>

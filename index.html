@@ -3,939 +3,254 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>Ritaban Mitra &bull; Systems Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ritaban Mitra</title>
   <meta name="description"
-    content="Personal site of Ritaban Mitra. I build fast infrastructure for AI: low-latency agent runtimes, smart memory caching, and distributed GPU systems.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=3.6">
+    content="Ritaban Mitra — Machine learning systems, distributed GPU inference, memory hierarchies, and computer architecture.">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=4.1">
 </head>
 
 <body>
-  <!-- Dynamic Neon Light Movement Canvas & Ambient Glows -->
-  <canvas id="neon-glow-canvas"></canvas>
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
-  <div class="ambient-glow glow-3"></div>
+  <main class="page">
 
-  <div class="site-wrapper">
-
-    <!-- Top Bar -->
-    <header class="top-bar">
-      <div class="brand">
-        <span class="status-dot"></span>
-        <span class="brand-name">Ritaban Mitra</span>
-        <span class="brand-sub">infra systems engineer</span>
+    <!-- Header & Bio -->
+    <header class="header">
+      <div class="header-top">
+        <h1>Ritaban Mitra</h1>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
       </div>
+      <p class="subtitle">
+        Machine Learning Systems &amp; Computer Architecture<br>
+        University at Buffalo &middot; New York
+      </p>
 
-      <nav class="nav-tabs">
-        <button class="tab-btn active" data-view="console">Console</button>
-        <button class="tab-btn" data-view="work">Work &amp; Code</button>
-        <button class="tab-btn" data-view="research">Research</button>
-        <button class="tab-btn" data-view="tools">Open Source Tools</button>
-        <button class="tab-btn" data-view="contact">Contact</button>
+      <nav class="links" aria-label="Primary links">
+        <a href="mailto:ritabanmitra709@gmail.com">Email</a>
+        <span class="sep">/</span>
+        <a href="https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&amp;hl=en" target="_blank"
+          rel="noopener noreferrer">Google Scholar</a>
+        <span class="sep">/</span>
+        <a href="https://github.com/Ritabanm" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <!-- Uncomment when you have a CV PDF in assets/
+        <span class="sep">/</span>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        -->
       </nav>
 
-      <div class="top-actions">
-        <a href="mailto:ritabanmitra709@gmail.com" class="action-btn email-btn" title="Send Email">
-          <span>ritabanmitra709@gmail.com</span>
-        </a>
-        <a href="https://github.com/Ritabanm" target="_blank" rel="noopener noreferrer" class="action-btn icon-btn"
-          title="GitHub">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-        </a>
+      <div class="bio">
+        <p>
+          I work on <strong>systems for AI</strong>&mdash;low-latency inference runtimes, GPU memory hierarchies, and
+          distributed multi-GPU scaling. My work focuses on removing memory and communication bottlenecks in foundation
+          model serving, speculative decoding, and multi-step agent workloads.
+        </p>
+        <p>
+          <strong>Research interests:</strong> Machine Learning Systems, Distributed Inference &amp; Parallelism,
+          KV-Cache &amp; Memory Hierarchies, GPU Kernels, and Computer Architecture.
+        </p>
       </div>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="main-content">
+    <!-- Currently Working On -->
+    <section id="current">
+      <h2>Currently Working On</h2>
+      <ul class="plain-list">
+        <li>
+          <strong>Speculative Cache Line Puncturing (SCLP)</strong>
+          (<a href="papers/sclp.pdf">PDF</a> &middot; <a href="papers/sclp.html">Abstract</a>):
+          In-place sub-block KV-cache puncturing for long-context speculative decoding; currently fusing bitmask
+          invalidation into vLLM/Triton kernels and extending to MoE and multi-token prediction architectures.
+        </li>
+        <li>
+          <strong>Distributed LLM Scaling &amp; Kernel Optimization</strong>
+          (<a href="https://github.com/Ritabanm/modern-ai-infra" target="_blank"
+            rel="noopener noreferrer">modern-ai-infra</a>):
+          Benchmarking 3D parallelism, communication&ndash;compute overlap, 1F1B pipeline schedules, and custom fused
+          Triton kernels across multi-GPU setups.
+        </li>
+        <li>
+          <strong>Vision-Language-Action (VLA) Generalization &amp; Inference Profiling</strong>
+          (<a href="https://github.com/Ritabanm/bridgedata-openvla-generalization" target="_blank"
+            rel="noopener noreferrer">bridgedata-openvla-generalization</a>):
+          Evaluating zero-shot cross-embodiment transfer on BridgeData and profiling batched policy inference latency
+          for robotic manipulation.
+        </li>
+      </ul>
+    </section>
 
-      <!-- VIEW 1: CONSOLE (Default, Fast, Interactive) -->
-      <section id="view-console" class="tab-pane active">
-        <!-- Punchy Hero -->
-        <div class="hero-box">
-          <h1 class="hero-title">
-            I make AI fast by fixing where it gets stuck: <span class="highlight">memory</span>.
-          </h1>
-          <p class="hero-desc">
-            When an AI model pauses to use a tool (search the web, run Python code, or query a database),
-            normal servers throw away the conversation memory and re-read everything from scratch.
-            I build low-latency runtimes and memory caches so models remember context instantly.
+    <!-- Publications & Research -->
+    <section id="research">
+      <h2>Publications &amp; Research</h2>
+      <ol class="pub-list">
+        <!--
+        TEMPLATE FOR ADDING A NEW PAPER / PREPRINT:
+        <li class="pub-item">
+          <div class="pub-title"><a href="papers/slug.html">Paper Title Here</a></div>
+          <div class="pub-authors"><strong>Ritaban Mitra</strong>, Coauthor Name</div>
+          <div class="pub-venue">Venue / Preprint, 2026</div>
+          <p class="pub-abstract">One to two sentence plain summary of the problem, method, and key finding.</p>
+          <div class="pub-links">
+            <a href="papers/slug.pdf">[PDF]</a>
+            <a href="papers/slug.html">[Abstract &amp; BibTeX]</a>
+            <a href="https://..." target="_blank" rel="noopener noreferrer">[Code]</a>
+          </div>
+        </li>
+        -->
+
+        <li class="pub-item">
+          <div class="pub-title">
+            <a href="papers/sclp.html">Speculative Cache Line Puncturing: Granular Memory Reduction for LLM
+              Inference</a>
+          </div>
+          <div class="pub-authors"><strong>Ritaban Mitra</strong></div>
+          <div class="pub-venue">Preprint (Zenodo), December 2026</div>
+          <p class="pub-abstract">
+            Introduces SCLP, an in-place sub-block validity-masking primitive for speculative decoding that preserves
+            exact tensor layouts and positional coordinates. Achieves a 48.2% reduction in active KV-cache memory
+            (&Delta;PPL &lt; 0.02) and +12.7% speculative acceptance rate on long-context RULER benchmarks across
+            NVIDIA A40, A100, and H100 GPUs.
           </p>
-          <div class="hero-pills">
-            <span class="pill">C++ &bull; CUDA &bull; Python &bull; Rust</span>
-            <span class="pill">GPU Memory (HBM3e)</span>
-            <span class="pill">vLLM &bull; TorchTitan</span>
-            <span class="pill">Distributed Systems &bull; GPU Acceleration</span>
+          <div class="pub-links">
+            <a href="papers/sclp.pdf">[PDF]</a>
+            <a href="papers/sclp.html">[Abstract &amp; BibTeX]</a>
+            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Gs8GtAUAAAAJ&amp;citation_for_view=Gs8GtAUAAAAJ:Tyk-4Ss8FVUC"
+              target="_blank" rel="noopener noreferrer">[Google Scholar]</a>
           </div>
-        </div>
+        </li>
 
-        <!-- Interactive Terminal Console Window -->
-        <div class="console-window">
-          <div class="console-titlebar">
-            <div class="console-dots">
-              <span class="dot red" title="Clear"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-            </div>
-            <div class="console-title">ritaban@cluster:~ (zsh) &mdash; type commands or click below</div>
-            <div class="console-hint hide-mobile">tab to autocomplete</div>
+        <li class="pub-item">
+          <div class="pub-title">
+            Efficient Prediction of Stroke Patients Using Random Forest Algorithm in Comparison to Support Vector
+            Machine
           </div>
-
-          <!-- Clickable Command Quickbar -->
-          <div class="quick-chips">
-            <span class="chips-label">TAP TO RUN:</span>
-            <button class="chip" data-cmd="now">now</button>
-            <button class="chip" data-cmd="projects">projects</button>
-            <button class="chip" data-cmd="research">research</button>
-            <button class="chip" data-cmd="tools">tools</button>
-            <button class="chip" data-cmd="agent">agent</button>
-            <button class="chip" data-cmd="radar">radar</button>
-            <button class="chip" data-cmd="benchmarks">benchmarks</button>
-            <button class="chip" data-cmd="whoami">whoami</button>
-            <button class="chip" data-cmd="stack">stack</button>
-            <button class="chip" data-cmd="contact">contact</button>
-            <button class="chip" data-cmd="clear">clear</button>
+          <div class="pub-authors"><strong>Ritaban Mitra</strong>, T. Rajendran</div>
+          <div class="pub-venue">
+            <em>Advances in Parallel Computing Algorithms, Tools and Paradigms</em> (IOS Press), Vol. 41, pp.
+            530&ndash;536, 2022
           </div>
-
-          <!-- Output Screen -->
-          <div class="console-body" id="console-screen">
-            <div id="console-output">
-              <!-- Initial Welcome Message rendered by JS -->
-            </div>
-
-            <!-- Active Prompt Row -->
-            <div class="console-prompt-row">
-              <span class="prompt-text">ritaban@h100:~$</span>&nbsp;
-              <input type="text" id="console-input" class="console-input" autocomplete="off" spellcheck="false"
-                placeholder="type 'now', 'projects', 'help'...">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 2: WORK & CODE (Zero fluff, plain English descriptions of projects) -->
-      <section id="view-work" class="tab-pane">
-        <div class="section-intro">
-          <h2>Stuff I've Built</h2>
-          <p>
-            Real systems, open-source code, and hardware benchmarks.
+          <p class="pub-abstract">
+            Comparative parallelized machine learning study evaluating ensemble decision trees against support vector
+            machines on high-dimensional clinical diagnostics, demonstrating statistically significant accuracy
+            improvements (<em>p</em> &lt; 0.05).
           </p>
-        </div>
-
-        <!-- Interactive Agent Matchmaker Banner -->
-        <div class="agent-match-banner">
-          <div class="match-left">
-            <span class="match-spark">⚡</span>
-            <div>
-              <strong>Looking for specific engineering capabilities?</strong>
-              <span class="match-sub">Ask the interactive Systems Agent for tailored recommendations based on your stack.</span>
-            </div>
+          <div class="pub-links">
+            <a href="https://journals.sagepub.com/doi/pdf/10.3233/APC220075"
+              target="_blank" rel="noopener noreferrer">[PDF]</a>
+            <a href="https://www.researchgate.net/publication/366052737_Efficient_Prediction_of_Stroke_Patients_Using_Random_Forest_Algorithm_in_Comparison_to_Support_Vector_Machine"
+              target="_blank" rel="noopener noreferrer">[ResearchGate]</a>
+            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Gs8GtAUAAAAJ&amp;citation_for_view=Gs8GtAUAAAAJ:u5HHmVD_uO8C"
+              target="_blank" rel="noopener noreferrer">[Google Scholar]</a>
           </div>
-          <button id="launch-agent-btn" class="agent-cta-btn">Ask Systems Agent &rarr;</button>
-        </div>
+        </li>
+      </ol>
+    </section>
 
-        <!-- Unified Systems Control Deck -->
-        <div class="control-deck">
-          <!-- Row 1: Recommendation by Domain -->
-          <div class="deck-row-rec">
-            <span class="deck-label">RECOMMEND BY DOMAIN:</span>
-            <div class="rec-chips" id="recommend-chips">
-              <button class="rec-chip active" data-rec="all">All Specialties</button>
-              <button class="rec-chip" data-rec="tools">🛠️ Developer Tools &amp; CLIs</button>
-              <button class="rec-chip" data-rec="serving">⚡ Fast AI Serving &amp; Caching</button>
-              <button class="rec-chip" data-rec="distributed">🌐 Multi-GPU &amp; 3D Parallelism</button>
-              <button class="rec-chip" data-rec="security">🛡️ Security &amp; Benchmarks</button>
-              <button class="rec-chip" data-rec="kernels">💻 CUDA &amp; Low-Level Kernels</button>
-            </div>
-          </div>
+    <!-- Selected Systems & Open Source -->
+    <section id="projects">
+      <h2>Selected Systems &amp; Code</h2>
+      <ul class="plain-list">
+        <li>
+          <strong>modern-ai-infra</strong> &mdash;
+          Distributed PyTorch / TorchTitan benchmarking harness for 3D parallelism, pipeline schedules, and fused
+          Triton kernels.
+          <span class="inline-links">
+            <a href="https://github.com/Ritabanm/modern-ai-infra" target="_blank" rel="noopener noreferrer">[Code]</a>
+          </span>
+        </li>
+        <li>
+          <strong>bridgedata-openvla-generalization</strong> &mdash;
+          Cross-embodiment generalization benchmarks and batched inference latency profiler for Vision-Language-Action
+          policies.
+          <span class="inline-links">
+            <a href="https://github.com/Ritabanm/bridgedata-openvla-generalization" target="_blank"
+              rel="noopener noreferrer">[Code]</a>
+          </span>
+        </li>
+        <li>
+          <strong>OpenAI-Agent-Security</strong> &mdash;
+          Threat simulation framework and runtime containment sandbox for autonomous agents executing multi-step tool
+          calls.
+          <span class="inline-links">
+            <a href="https://github.com/Ritabanm/OpenAI-Agent-Security" target="_blank"
+              rel="noopener noreferrer">[Code]</a>
+          </span>
+        </li>
+        <li>
+          <strong>Hardware-programming-C</strong> &mdash;
+          Bare-metal register-level peripheral driver library (GPIO, UART, SPI, DMA, timers) for ARM Cortex-M
+          microcontrollers in C.
+          <span class="inline-links">
+            <a href="https://github.com/Ritabanm/Hardware-programming-C" target="_blank"
+              rel="noopener noreferrer">[Code]</a>
+          </span>
+        </li>
+        <li>
+          <strong>SynthArch-RL</strong> &mdash;
+          Browser-native Q-Learning planner modeling distributed system architecture SLA vs. cost tradeoffs as an MDP.
+          <span class="inline-links">
+            <a href="https://github.com/Ritabanm/SynthArch-RL" target="_blank" rel="noopener noreferrer">[Code]</a>
+            <a href="https://ritabanm.github.io/SynthArch-RL/" target="_blank" rel="noopener noreferrer">[Demo]</a>
+          </span>
+        </li>
+        <li>
+          <strong>Other utilities</strong> &mdash;
+          <a href="https://github.com/Ritabanm/texit-pdf" target="_blank" rel="noopener noreferrer">texit-pdf</a>
+          (in-browser Markdown/LaTeX to PDF),
+          <a href="https://github.com/Ritabanm/DevSecops-toolkit" target="_blank"
+            rel="noopener noreferrer">DevSecops-toolkit</a>, and more on
+          <a href="https://github.com/Ritabanm?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        </li>
+      </ul>
+    </section>
 
-          <!-- Row 2: View Controls (Count, Depth, View Mode) -->
-          <div class="deck-row-controls">
-            <div class="deck-group">
-              <span class="deck-sublabel">SHOW:</span>
-              <div class="segmented-pill" id="count-toggle">
-                <button class="seg-pill-btn active" data-count="3">Top 3</button>
-                <button class="seg-pill-btn" data-count="5">Top 5</button>
-                <button class="seg-pill-btn" data-count="10">All 10</button>
-              </div>
-            </div>
+    <!-- Technical Background -->
+    <section id="skills">
+      <h2>Technical Background</h2>
+      <p class="compact-p">
+        <strong>Languages:</strong> C++, C, CUDA, Python, Rust, Go, Swift, Shell<br>
+        <strong>ML &amp; Systems:</strong> PyTorch, vLLM, TorchTitan, Triton, TensorRT-LLM, Apple MLX, Linux, Docker,
+        Kubernetes, Nsight
+      </p>
+    </section>
 
-            <div class="deck-group">
-              <span class="deck-sublabel">DEPTH:</span>
-              <div class="segmented-pill" id="detail-toggle">
-                <button class="seg-pill-btn active" data-detail="compact">Compact</button>
-                <button class="seg-pill-btn" data-detail="deep">Deep Dive</button>
-              </div>
-
-              <span class="deck-sublabel" style="margin-left: 0.5rem;">VIEW:</span>
-              <div class="segmented-pill" id="layout-toggle">
-                <button class="seg-pill-btn active" data-layout="cards" title="Cards Grid">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="14" width="7" height="7"></rect>
-                    <rect x="3" y="14" width="7" height="7"></rect>
-                  </svg>
-                  <span>Cards</span>
-                </button>
-                <button class="seg-pill-btn" data-layout="list" title="Compact List View">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="8" y1="6" x2="21" y2="6"></line>
-                    <line x1="8" y1="12" x2="21" y2="12"></line>
-                    <line x1="8" y1="18" x2="21" y2="18"></line>
-                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                  </svg>
-                  <span>List</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dynamic Render Container (Populated by app.js with 10 projects) -->
-        <div id="work-render-container" class="work-render-container cards-layout compact-mode">
-          <!-- Rendered dynamically via app.js -->
-        </div>
-
-        <div class="github-jump-strip">
-          <span>Looking for all experiments and commits?</span>
-          <a href="https://github.com/Ritabanm?tab=repositories" target="_blank" rel="noopener noreferrer"
-            class="link-tag">
-            View All Repositories on GitHub &UpperRightArrow;
-          </a>
-        </div>
-      </section>
-
-      <!-- VIEW 2.5: RESEARCH & PUBLICATIONS -->
-      <section id="view-research" class="tab-pane">
-        <div class="section-hero" style="margin-bottom: 1.5rem;">
-          <h2 class="section-title" style="font-size: 1.75rem; font-weight: 800; color: var(--text-white);">
-            Academic Research &amp; Publications
-          </h2>
-          <p class="section-desc" style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem; max-width: 720px;">
-            Peer-reviewed parallel computing literature and frontier AI benchmark frameworks authored by Ritaban Mitra.
-          </p>
-        </div>
-
-        <!-- Google Scholar Verified Profile Banner -->
-        <div class="scholar-strip" style="margin-bottom: 2rem;">
-          <div class="s-left">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <div style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #1e3a8a, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
-                🎓
-              </div>
-              <div>
-                <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-white);">Ritaban Mitra</div>
-                <div style="font-size: 0.82rem; color: var(--text-muted);">
-                  University at Buffalo &bull; <span style="color: var(--cyan);">Verified email at buffalo.edu</span>
-                </div>
-              </div>
-            </div>
-            <div class="s-topics" style="margin-top: 0.65rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
-              <span class="pill" style="font-size: 0.72rem; padding: 0.15rem 0.5rem;">Machine Learning Systems</span>
-              <span class="pill" style="font-size: 0.72rem; padding: 0.15rem 0.5rem;">Distributed Systems</span>
-              <span class="pill" style="font-size: 0.72rem; padding: 0.15rem 0.5rem;">Computer Architecture</span>
-            </div>
-          </div>
-
-          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.65rem;">
-            <div class="s-stats">
-              <div class="s-pill"><strong>10</strong> Citations</div>
-              <div class="s-pill">h-index: <strong>1</strong></div>
-              <div class="s-pill">i10-index: <strong>1</strong></div>
-            </div>
-            <a href="https://scholar.google.com/scholar?q=Ritaban+Mitra+University+at+Buffalo" target="_blank" rel="noopener noreferrer" class="paper-link" style="font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.3rem;">
-              <span>Google Scholar Profile</span> &UpperRightArrow;
-            </a>
-          </div>
-        </div>
-
-        <!-- Featured Papers Stack -->
-        <div class="papers-grid">
-          <!-- Paper 1: ADAPT-IQ -->
-          <article class="paper-card">
-            <div class="paper-meta">
-              <span class="year">2026</span>
-              <span class="venue">&bull; Google DeepMind &times; Kaggle AGI Challenge</span>
-              <span class="badge-pill">Frontier AI Benchmark</span>
-            </div>
-            <h3>ADAPT-IQ: Context-Injection Creativity Test (CICT) for Measuring Cognitive Flexibility</h3>
-            <div class="paper-authors">
-              <span>Author:</span> <strong>Ritaban Mitra</strong>
-            </div>
-            <p class="plain-desc">
-              Evaluates whether frontier foundation models possess genuine cognitive flexibility or merely reproduce memorized training distributions. ADAPT-IQ introduces the Context-Injection Creativity Test (CICT), a rigorous dynamic evaluation harness measuring counterfactual reasoning latency, adaptation accuracy, and recovery under rapid constraint mutations in multi-turn agent loops.
-            </p>
-            <ul class="project-highlights" style="margin-bottom: 1.25rem;">
-              <li>Context-Injection Creativity Test (CICT) dynamic evaluation harness</li>
-              <li>Quantifies real-time counterfactual reasoning latency &amp; rule mutation adaptation</li>
-              <li>Zero-shot evaluation suite designed for frontier LLMs &amp; reasoning models</li>
-            </ul>
-            <div class="tool-tags" style="margin-bottom: 1.25rem;">
-              <span>Cognitive Flexibility</span>
-              <span>Frontier LLMs</span>
-              <span>AGI Benchmark</span>
-              <span>Context Injection</span>
-              <span>Python</span>
-            </div>
-            <div class="tool-btns">
-              <a href="https://www.kaggle.com/competitions/kaggle-measuring-agi/writeups/adapt-iq-measuring-ai-cognitive-flexibility" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                📊 Read Kaggle Writeup &UpperRightArrow;
-              </a>
-              <a href="https://github.com/Ritabanm/adapt-iq" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                View Benchmark Code &UpperRightArrow;
-              </a>
-            </div>
-          </article>
-
-          <!-- Paper 2: Stroke Prediction RF vs SVM -->
-          <article class="paper-card">
-            <div class="paper-meta">
-              <span class="year">2022</span>
-              <span class="venue">&bull; Advances in Parallel Computing (IOS Press), Vol. 41, pp. 530&ndash;536</span>
-              <span class="citations-tag">🏆 10 Citations</span>
-            </div>
-            <h3>Efficient Prediction of Stroke Patients Using Random Forest Algorithm in Comparison to Support Vector Machine</h3>
-            <div class="paper-authors">
-              <span>Authors:</span> <strong>Ritaban Mitra</strong>, <span>T. Rajendran</span>
-            </div>
-            <p class="plain-desc">
-              A comparative parallelized machine learning study analyzing ensemble classification against hyperplane kernels for high-dimensional clinical stroke prognosis. Demonstrates that ensemble decision trees achieve statistically significant accuracy advantages (<em>p &lt; 0.05</em>) over support vector machines when operating on multi-variable patient diagnostics under parallel computational constraints.
-            </p>
-            <ul class="project-highlights" style="margin-bottom: 1.25rem;">
-              <li>Statistically significant ensemble classification performance verified via SPSS (p &lt; 0.05)</li>
-              <li>Parallelized predictive modeling pipeline evaluated on high-dimensional clinical variables</li>
-              <li>Published in <em>Advances in Parallel Computing Algorithms, Tools and Paradigms</em> &amp; indexed in Scopus/Scholar</li>
-            </ul>
-            <div class="tool-tags" style="margin-bottom: 1.25rem;">
-              <span>Parallel Computing</span>
-              <span>Random Forest</span>
-              <span>Support Vector Machine</span>
-              <span>Clinical ML</span>
-              <span>Ensemble Methods</span>
-            </div>
-            <div class="tool-btns">
-              <a href="https://www.researchgate.net/publication/366052737_Efficient_Prediction_of_Stroke_Patients_Using_Random_Forest_Algorithm_in_Comparison_to_Support_Vector_Machine" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                📄 View Publication &UpperRightArrow;
-              </a>
-              <a href="https://scholar.google.com/scholar?q=Efficient+prediction+of+stroke+patients+using+random+forest+algorithm+in+comparison+to+support+vector+machine+Ritaban+Mitra" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                Google Scholar Entry &UpperRightArrow;
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="github-jump-strip" style="margin-top: 2rem;">
-          <span>Explore all benchmarks, datasets, and code:</span>
-          <a href="https://github.com/Ritabanm?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-tag">
-            View All Repositories on GitHub &UpperRightArrow;
-          </a>
-        </div>
-      </section>
-
-      <!-- VIEW 3: OPEN SOURCE TOOLS (Modular Utilities, CLIs, Libraries) -->
-      <section id="view-tools" class="tab-pane">
-        <div class="section-hero" style="margin-bottom: 1.5rem;">
-          <h2 class="section-title" style="font-size: 1.75rem; font-weight: 800; color: var(--text-white);">
-            Open Source Tools &amp; Deployed Apps
-          </h2>
-          <p class="section-desc" style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem; max-width: 720px;">
-            Production web applications, client-side developer utilities, architecture simulators, and bare-metal systems libraries built and deployed by Ritaban.
-          </p>
-        </div>
-
-        <div class="tools-grid">
-          <!-- App 1: SynthArch-RL -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">RL &amp; System Architecture</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">SynthArch: RL System Design Planner</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/SynthArch-RL" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Interactive browser-native systems design planner that trains a Q-Learning reinforcement learning agent in real time to optimize architecture layouts under SLA and cost constraints.
-            </p>
-            <ul class="tool-features">
-              <li>Markov Decision Process (MDP) for cloud architecture tiers</li>
-              <li>Real-time client-side Q-Learning convergence without server cost</li>
-              <li>Multi-variable SLA latency vs infrastructure hosting tradeoff curves</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>Q-Learning</span><span>System Design</span><span>Browser-Native</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/SynthArch-RL</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/SynthArch-RL/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/SynthArch-RL" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 2: DevSecops-toolkit -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">DevSecOps &amp; Security</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">DevSecops-toolkit</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/DevSecops-toolkit" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Developer security tool and CLI for automated vulnerability detection, secret leakage scanning, and CI/CD security gating with zero third-party overhead.
-            </p>
-            <ul class="tool-features">
-              <li>Automated dependency vulnerability audits &amp; secret leak detection</li>
-              <li>Lightweight pre-commit hooks and GitHub Actions pipeline gates</li>
-              <li>Interactive dashboard with machine-readable SARIF security reports</li>
-            </ul>
-            <div class="tool-tags">
-              <span>Node.js</span><span>Security CLI</span><span>CI/CD</span><span>Vulnerability Scanner</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/DevSecops-toolkit</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/DevSecops-toolkit/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/DevSecops-toolkit" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 3: texit-pdf -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">Client-Side Systems</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">texit-pdf: In-Browser Vector PDF Engine</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/texit-pdf" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Fast, privacy-first Markdown editor that compiles and typesets documents into LaTeX-style vector PDFs directly in your browser via WebAssembly with zero server dependencies.
-            </p>
-            <ul class="tool-features">
-              <li>100% in-browser client-side execution with zero data leakage</li>
-              <li>Compiles rich LaTeX mathematical formulas to publication-grade vector output</li>
-              <li>Instant preview rendering eliminating backend render latencies</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>WebAssembly</span><span>LaTeX</span><span>Vector Graphics</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/texit-pdf</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/texit-pdf/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/texit-pdf" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 4: NexusCSV -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">Developer Tooling</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">NexusCSV: CSV to Nested JSON Engine</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/NexusCSV" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Private developer tool that converts flat spreadsheets (CSV) into structured, nested JSON objects in real-time, executing entirely client-side with zero data egress.
-            </p>
-            <ul class="tool-features">
-              <li>Instant real-time schema inferencing and type conversion</li>
-              <li>Multi-level nested JSON hierarchy construction from dot-notation headers</li>
-              <li>100% private in-browser parsing for sensitive datasets</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>CSV Parser</span><span>JSON Schema</span><span>Client-Side</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/NexusCSV</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/NexusCSV/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/NexusCSV" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 5: Spectrum -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">Design &amp; Frontend</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">Spectrum: Color Palette Extractor</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/Spectrum" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Developer productivity tool where users upload an image to extract harmonious color palettes, generate accessible contrast ratios, and copy CSS/Tailwind tokens instantly.
-            </p>
-            <ul class="tool-features">
-              <li>Client-side canvas pixel quantization &amp; clustering algorithms</li>
-              <li>Generates hex, RGB, HSL, and Tailwind CSS variable snippets</li>
-              <li>WCAG 2.1 contrast ratio and accessibility checks</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>Canvas API</span><span>Color Extraction</span><span>UI/UX</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/Spectrum</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/Spectrum/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/Spectrum" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 6: Responsive-multiview -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">Developer Tooling</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">Responsive-multiview</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/Responsive-multiview" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Open source responsive design preview tool allowing developers to simultaneously inspect and interact with websites across mobile, tablet, and desktop viewports.
-            </p>
-            <ul class="tool-features">
-              <li>Synchronized multi-device viewport rendering</li>
-              <li>Custom resolution presets for iPhone, iPad, and desktop viewports</li>
-              <li>Zero-dependency lightweight sandboxed iframe architecture</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>Responsive Design</span><span>Dev Productivity</span><span>Sandboxed Iframe</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/Responsive-multiview</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/Responsive-multiview/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/Responsive-multiview" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 7: PolicyBatch -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">Legal &amp; Compliance</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">PolicyBatch</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/PolicyBatch" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Straightforward, client-side Privacy Policy and legal documents generator for indie developers, mobile applications, and software startups.
-            </p>
-            <ul class="tool-features">
-              <li>Dynamic policy template generator based on data handling selections</li>
-              <li>Instant HTML, Markdown, and plain text exports</li>
-              <li>Zero telemetry and zero tracking</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>Document Engine</span><span>Compliance</span><span>Client-Side</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/PolicyBatch</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/PolicyBatch/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/PolicyBatch" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 8: stellar-invoice -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">Finance &amp; Invoicing</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">stellar-invoice</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/stellar-invoice" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Lightweight, client-side invoice and receipt generator for freelancers, contractors, and service businesses with real-time tax calculation and instant PDF export.
-            </p>
-            <ul class="tool-features">
-              <li>Instant real-time invoice calculation and subtotal computations</li>
-              <li>High-res print-ready PDF invoice generation</li>
-              <li>Local storage persistence with zero account sign-up required</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>PDF Generation</span><span>Invoicing</span><span>Local Storage</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/stellar-invoice</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/stellar-invoice/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/stellar-invoice" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- App 9: pomodoro-timer -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.25rem;">
-                  <span class="badge-pill">Developer Productivity</span>
-                  <span class="live-status-pill"><span class="live-dot"></span> Live App</span>
-                </div>
-                <h3 class="tool-name">pomodoro-timer</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/pomodoro-timer" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Developer focus timer with session logs and productivity tracking designed to minimize context switching during deep programming blocks.
-            </p>
-            <ul class="tool-features">
-              <li>Configurable Pomodoro work and rest intervals with audio chimes</li>
-              <li>Detailed session timestamp logging and productivity analytics</li>
-              <li>Lightweight, distraction-free obsidian theme</li>
-            </ul>
-            <div class="tool-tags">
-              <span>JavaScript</span><span>Productivity</span><span>Session Analytics</span><span>Audio API</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/pomodoro-timer</code>
-              <div class="tool-btns">
-                <a href="https://ritabanm.github.io/pomodoro-timer/" target="_blank" rel="noopener noreferrer" class="c-btn live-btn sm">
-                  🚀 Launch Live App &UpperRightArrow;
-                </a>
-                <a href="https://github.com/Ritabanm/pomodoro-timer" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tool 10: Hardware-programming-C -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <span class="badge-pill">Computer Architecture</span>
-                <h3 class="tool-name">ARM Cortex-M Hardware Driver Library in C</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/Hardware-programming-C" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Bare-metal modular C driver library targeting ARM Cortex-M microcontrollers with register-level memory mapping and peripheral drivers.
-            </p>
-            <ul class="tool-features">
-              <li>Register-level memory-mapped I/O (GPIO, UART, SPI, Timers, DMA)</li>
-              <li>Deterministic execution cycles without heavy vendor HAL overhead</li>
-              <li>Zero-copy interrupt service routine (ISR) handlers</li>
-            </ul>
-            <div class="tool-tags">
-              <span>C</span><span>ARM Cortex-M</span><span>Bare-Metal</span><span>Memory-Mapped I/O</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/Hardware-programming-C</code>
-              <div class="tool-btns">
-                <a href="https://github.com/Ritabanm/Hardware-programming-C" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tool 11: OpenAI-Agent-Security -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <span class="badge-pill">Security Sandboxing</span>
-                <h3 class="tool-name">OpenAI-Agent-Security</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/OpenAI-Agent-Security" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              Threat simulation framework and automatic containment sandbox for autonomous agents running recursive multi-step tool calls.
-            </p>
-            <ul class="tool-features">
-              <li>Simulates recursive multi-step tool escalation attacks</li>
-              <li>Lightweight runtime isolation sandboxes for external shell commands</li>
-              <li>Dynamic AST analysis preventing indirect prompt injection payload execution</li>
-            </ul>
-            <div class="tool-tags">
-              <span>Python</span><span>Sandboxing</span><span>Agent Defenses</span><span>AST Analysis</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/OpenAI-Agent-Security</code>
-              <div class="tool-btns">
-                <a href="https://github.com/Ritabanm/OpenAI-Agent-Security" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tool 12: meta-vr-dev -->
-          <div class="tool-card">
-            <div class="tool-header">
-              <div>
-                <span class="badge-pill">Spatial Computing</span>
-                <h3 class="tool-name">meta-vr-dev: WebXR Framework</h3>
-              </div>
-              <a href="https://github.com/Ritabanm/meta-vr-dev" target="_blank" rel="noopener noreferrer" class="tool-gh-link" title="GitHub Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-              </a>
-            </div>
-            <p class="tool-desc">
-              High-performance WebXR spatial computing framework targeting Meta Quest 3 and Horizon OS using Three.js and real-time graphics pipelines.
-            </p>
-            <ul class="tool-features">
-              <li>Maintains stable 90+ FPS on standalone Quest hardware</li>
-              <li>Stereoscopic Three.js render target &amp; 6DoF controller binding</li>
-              <li>Spatial audio buffers with low-latency positional audio</li>
-            </ul>
-            <div class="tool-tags">
-              <span>WebXR</span><span>Three.js</span><span>Meta Quest 3</span><span>Spatial Audio</span>
-            </div>
-            <div class="tool-actions">
-              <code class="tool-quick-run">git clone https://github.com/Ritabanm/meta-vr-dev</code>
-              <div class="tool-btns">
-                <a href="https://github.com/Ritabanm/meta-vr-dev" target="_blank" rel="noopener noreferrer" class="c-btn repo-btn sm">
-                  View Repo &UpperRightArrow;
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="github-jump-strip" style="margin-top: 2rem;">
-          <span>Explore all open-source utilities and contributions:</span>
-          <a href="https://github.com/Ritabanm?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-tag">
-            View All 50+ Repositories on GitHub &UpperRightArrow;
-          </a>
-        </div>
-      </section>
-
-      <!-- VIEW 4: CONTACT (Direct & Simple) -->
-      <section id="view-contact" class="tab-pane">
-        <div class="contact-card">
-          <h2>Let's Talk Systems.</h2>
-          <p>
-            Whether you want to talk about fast inference runtimes, GPU memory bottlenecks, or infrastructure
-            engineering opportunities:
-          </p>
-
-          <div class="direct-contact-box">
-            <div class="email-display">
-              <span class="label">EMAIL</span>
-              <span class="address" id="contact-email">ritabanmitra709@gmail.com</span>
-            </div>
-            <div class="contact-btns">
-              <button id="copy-email-btn" class="c-btn primary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span>Copy Email</span>
-              </button>
-              <a href="mailto:ritabanmitra709@gmail.com" class="c-btn secondary">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-                <span>Send Email</span>
-              </a>
-              <a href="https://github.com/Ritabanm" target="_blank" rel="noopener noreferrer" class="c-btn ghost">
-                <span>GitHub Profile &UpperRightArrow;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Bottom Telemetry Ticker -->
-    <footer class="bottom-bar">
-      <div class="bot-left">
-        <span>AI Infrastructure &bull; Low-Latency Systems</span>
-      </div>
-      <div class="bot-right">
-        <span>Open Source &bull; Systems Engineering</span>
-      </div>
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        Ritaban Mitra &middot; <a href="mailto:ritabanmitra709@gmail.com">ritabanmitra709@gmail.com</a>
+      </p>
     </footer>
 
-  </div>
+  </main>
 
-  <!-- Drawer Backdrop Overlay -->
-  <div id="agent-backdrop" class="agent-backdrop"></div>
-
-  <!-- Floating Systems Agent Chatbot Trigger -->
-  <button id="agent-fab" class="agent-fab" title="Chat with Systems Agent">
-    <span class="agent-fab-icon">⚡</span>
-    <span class="agent-fab-text">Ask Systems Agent</span>
-    <span class="online-indicator"></span>
-  </button>
-
-  <!-- Systems Agent Chatbot Drawer -->
-  <div id="agent-drawer" class="agent-drawer" aria-hidden="true">
-    <div class="drawer-drag-handle"></div>
-    <div class="agent-header">
-      <div class="agent-header-info">
-        <span class="agent-dot"></span>
-        <div>
-          <strong class="agent-title">Systems Agent // RM-1</strong>
-          <span class="agent-sub">Interactive Portfolio Guide</span>
-        </div>
-      </div>
-      <button id="agent-close-btn" class="agent-close-btn" title="Close Agent">&times;</button>
-    </div>
-
-    <div class="agent-body" id="agent-chat-body">
-      <div class="agent-msg bot">
-        Hi! I can guide you through Ritaban's work. What kind of engineering challenges is your team looking to solve?
-      </div>
-      <div class="agent-quick-prompts" id="agent-quick-prompts">
-        <button class="prompt-chip" data-q="Recommend projects for low-latency serving">Recommend projects for
-          low-latency serving</button>
-        <button class="prompt-chip" data-q="What is his experience with multi-GPU and 3D parallelism?">What is his
-          experience with multi-GPU &amp; 3D parallelism?</button>
-        <button class="prompt-chip" data-q="Tell me about the DeepMind / Kaggle AGI benchmark">Tell me about the
-          DeepMind / Kaggle benchmark</button>
-        <button class="prompt-chip" data-q="What languages and systems does he use?">What languages &amp; systems does
-          he use?</button>
-        <button class="prompt-chip" data-q="How can I contact him?">How can I contact him?</button>
-      </div>
-    </div>
-
-    <div class="agent-footer">
-      <input type="text" id="agent-input" class="agent-input"
-        placeholder="Ask about projects, stack, or recommendations..." autocomplete="off">
-      <button id="agent-send-btn" class="agent-send-btn" title="Send Message">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="22" y1="2" x2="11" y2="13"></line>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast-popup">Copied!</div>
-
-  <script src="app.js?v=3.6"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? 'Light' : 'Dark';
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+        }
+        sync();
+      });
+    })();
+  </script>
 </body>
 
 </html>
