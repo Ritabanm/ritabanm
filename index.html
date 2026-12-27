@@ -4,9 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ritaban Mitra</title>
+  <title>Ritaban Mitra — ML Systems Researcher &amp; Engineer</title>
   <meta name="description"
-    content="Ritaban Mitra — Machine learning systems, distributed GPU inference, memory hierarchies, and computer architecture.">
+    content="Ritaban Mitra — Machine learning systems researcher and engineer focused on memory-aware, storage-aware, and fault-tolerant LLM inference runtimes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
   <script>
     (function () {
       var saved = localStorage.getItem('theme');
@@ -15,216 +22,359 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=4.1">
+  <link rel="stylesheet" href="style.css?v=5.0">
 </head>
 
 <body>
-  <main class="page">
-
-    <!-- Header & Bio -->
-    <header class="header">
-      <div class="header-top">
-        <h1>Ritaban Mitra</h1>
+  <!-- Minimal Top Navigation -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#about" class="nav-brand">Ritaban Mitra</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Section navigation">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#open-source">Open Source</a>
+          <a href="#systems">Systems</a>
+          <a href="#cv">CV</a>
+        </nav>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
       </div>
-      <p class="subtitle">
-        Machine Learning Systems &amp; Computer Architecture<br>
-        University at Buffalo &middot; New York
-      </p>
+    </div>
+  </header>
 
-      <nav class="links" aria-label="Primary links">
-        <a href="mailto:ritabanmitra709@gmail.com">Email</a>
+  <main class="page">
+
+    <!-- 1. Header / Hero -->
+    <section id="about" class="hero">
+      <h1>Ritaban Mitra</h1>
+      <p class="hero-subtitle">Machine Learning Systems Researcher &amp; Engineer</p>
+
+      <div class="profile-links" aria-label="External profiles">
+        <a href="#cv">CV (PDF)</a>
         <span class="sep">/</span>
         <a href="https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&amp;hl=en" target="_blank"
           rel="noopener noreferrer">Google Scholar</a>
         <span class="sep">/</span>
-        <a href="https://github.com/Ritabanm" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <!-- Uncomment when you have a CV PDF in assets/
+        <!-- Replace # with your ORCID URL (e.g., https://orcid.org/0000-0000-0000-0000) -->
+        <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer">ORCID</a>
         <span class="sep">/</span>
-        <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-        -->
-      </nav>
-
-      <div class="bio">
-        <p>
-          I work on <strong>systems for AI</strong>&mdash;low-latency inference runtimes, GPU memory hierarchies, and
-          distributed multi-GPU scaling. My work focuses on removing memory and communication bottlenecks in foundation
-          model serving, speculative decoding, and multi-step agent workloads.
-        </p>
-        <p>
-          <strong>Research interests:</strong> Machine Learning Systems, Distributed Inference &amp; Parallelism,
-          KV-Cache &amp; Memory Hierarchies, GPU Kernels, and Computer Architecture.
-        </p>
+        <a href="https://github.com/Ritabanm" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="sep">/</span>
+        <!-- Replace with your LinkedIn URL if different -->
+        <a href="https://www.linkedin.com/in/ritabanm/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="sep">/</span>
+        <a href="mailto:ritabanmitra709@gmail.com">Email</a>
       </div>
-    </header>
 
-    <!-- Currently Working On -->
-    <section id="current">
-      <h2>Currently Working On</h2>
-      <ul class="plain-list">
-        <li>
-          <strong>Speculative Cache Line Puncturing (SCLP)</strong>
-          (<a href="papers/sclp.pdf">PDF</a> &middot; <a href="papers/sclp.html">Abstract</a>):
-          In-place sub-block KV-cache puncturing for long-context speculative decoding; currently fusing bitmask
-          invalidation into vLLM/Triton kernels and extending to MoE and multi-token prediction architectures.
-        </li>
-        <li>
-          <strong>Distributed LLM Scaling &amp; Kernel Optimization</strong>
-          (<a href="https://github.com/Ritabanm/modern-ai-infra" target="_blank"
-            rel="noopener noreferrer">modern-ai-infra</a>):
-          Benchmarking 3D parallelism, communication&ndash;compute overlap, 1F1B pipeline schedules, and custom fused
-          Triton kernels across multi-GPU setups.
-        </li>
-        <li>
-          <strong>Vision-Language-Action (VLA) Generalization &amp; Inference Profiling</strong>
-          (<a href="https://github.com/Ritabanm/bridgedata-openvla-generalization" target="_blank"
-            rel="noopener noreferrer">bridgedata-openvla-generalization</a>):
-          Evaluating zero-shot cross-embodiment transfer on BridgeData and profiling batched policy inference latency
-          for robotic manipulation.
-        </li>
-      </ul>
+      <p class="bio">
+        I am a machine learning systems engineer and researcher focused on memory-aware, storage-aware, and
+        fault-tolerant LLM inference runtimes. I currently lead ML systems engineering at Duot Labs, building
+        cross-platform spatial and AI infrastructure, and contribute upstream to open-source inference and training
+        frameworks. I hold an M.S. in Data Science from the University at Buffalo (SUNY Buffalo).
+      </p>
+
+      <p class="focus-line">
+        <strong>Current Research Focus:</strong> Sub-block KV-cache memory management for speculative decoding (SCLP),
+        fused Triton/FlashInfer attention kernels, multi-GPU 3D parallelism, and low-latency VLA policy serving.
+      </p>
     </section>
 
-    <!-- Publications & Research -->
-    <section id="research">
-      <h2>Publications &amp; Research</h2>
-      <ol class="pub-list">
+    <!-- 2. Research & Preprints -->
+    <section id="research" class="section">
+      <div class="section-header">
+        <h2>Research &amp; Preprints</h2>
+        <span class="section-meta">Publications &amp; Working Papers</span>
+      </div>
+
+      <div class="card-stack">
         <!--
-        TEMPLATE FOR ADDING A NEW PAPER / PREPRINT:
-        <li class="pub-item">
-          <div class="pub-title"><a href="papers/slug.html">Paper Title Here</a></div>
-          <div class="pub-authors"><strong>Ritaban Mitra</strong>, Coauthor Name</div>
-          <div class="pub-venue">Venue / Preprint, 2026</div>
-          <p class="pub-abstract">One to two sentence plain summary of the problem, method, and key finding.</p>
-          <div class="pub-links">
-            <a href="papers/slug.pdf">[PDF]</a>
-            <a href="papers/slug.html">[Abstract &amp; BibTeX]</a>
-            <a href="https://..." target="_blank" rel="noopener noreferrer">[Code]</a>
+        TEMPLATE FOR ADDING A NEW PAPER:
+        <article class="paper-card">
+          <div class="paper-top">
+            <h3 class="paper-title"><a href="papers/slug.html">Paper Title</a></h3>
+            <span class="badge">Preprint &middot; Month Year</span>
           </div>
-        </li>
+          <p class="paper-authors"><strong>Ritaban Mitra</strong>, Coauthor</p>
+          <p class="paper-takeaway">One-sentence technical takeaway.</p>
+          <div class="metrics-row">
+            <span class="metric-chip">Metric 1</span>
+            <span class="metric-chip">Metric 2</span>
+          </div>
+          <div class="btn-row">
+            <a href="papers/slug.pdf" class="btn btn-primary">PDF</a>
+            <a href="https://doi.org/..." target="_blank" rel="noopener noreferrer" class="btn">Zenodo / DOI</a>
+            <a href="https://github.com/Ritabanm/..." target="_blank" rel="noopener noreferrer" class="btn">Code</a>
+          </div>
+        </article>
         -->
 
-        <li class="pub-item">
-          <div class="pub-title">
-            <a href="papers/sclp.html">Speculative Cache Line Puncturing: Granular Memory Reduction for LLM
-              Inference</a>
+        <article class="paper-card">
+          <div class="paper-top">
+            <h3 class="paper-title">
+              <a href="papers/sclp.html">Speculative Cache Line Puncturing: Granular Memory Reduction for LLM
+                Inference</a>
+            </h3>
+            <span class="badge">Preprint &middot; Dec 2026</span>
           </div>
-          <div class="pub-authors"><strong>Ritaban Mitra</strong></div>
-          <div class="pub-venue">Preprint (Zenodo), December 2026</div>
-          <p class="pub-abstract">
-            Introduces SCLP, an in-place sub-block validity-masking primitive for speculative decoding that preserves
-            exact tensor layouts and positional coordinates. Achieves a 48.2% reduction in active KV-cache memory
-            (&Delta;PPL &lt; 0.02) and +12.7% speculative acceptance rate on long-context RULER benchmarks across
-            NVIDIA A40, A100, and H100 GPUs.
+          <p class="paper-authors"><strong>Ritaban Mitra</strong></p>
+          <p class="paper-takeaway">
+            Introduces an in-place sub-block validity mask for KV-cache management in speculative decoding, eliminating
+            coarse block eviction and intra-cache fragmentation while preserving exact draft&ndash;target tensor
+            coordinates.
           </p>
-          <div class="pub-links">
-            <a href="papers/sclp.pdf">[PDF]</a>
-            <a href="papers/sclp.html">[Abstract &amp; BibTeX]</a>
+          <div class="metrics-row">
+            <span class="metric-chip">&minus;48.2% Active KV Memory (4k&ndash;16k)</span>
+            <span class="metric-chip">+12.7% Acceptance Rate (RULER, p &lt; 0.001)</span>
+            <span class="metric-chip">&Delta;PPL &lt; 0.02</span>
+            <span class="metric-chip">A40 / A100 / H100 &middot; 5 Seeds</span>
+          </div>
+          <div class="btn-row">
+            <a href="papers/sclp.pdf" class="btn btn-primary">PDF</a>
+            <a href="papers/sclp.html" class="btn">Abstract &amp; BibTeX</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Gs8GtAUAAAAJ&amp;citation_for_view=Gs8GtAUAAAAJ:Tyk-4Ss8FVUC"
-              target="_blank" rel="noopener noreferrer">[Google Scholar]</a>
+              target="_blank" rel="noopener noreferrer" class="btn">Zenodo / Scholar</a>
           </div>
-        </li>
+        </article>
 
-        <li class="pub-item">
-          <div class="pub-title">
-            Efficient Prediction of Stroke Patients Using Random Forest Algorithm in Comparison to Support Vector
-            Machine
+        <article class="paper-card">
+          <div class="paper-top">
+            <h3 class="paper-title">
+              Efficient Prediction of Stroke Patients Using Random Forest Algorithm in Comparison to Support Vector
+              Machine
+            </h3>
+            <span class="badge">IOS Press &middot; 2022</span>
           </div>
-          <div class="pub-authors"><strong>Ritaban Mitra</strong>, T. Rajendran</div>
-          <div class="pub-venue">
-            <em>Advances in Parallel Computing Algorithms, Tools and Paradigms</em> (IOS Press), Vol. 41, pp.
-            530&ndash;536, 2022
-          </div>
-          <p class="pub-abstract">
-            Comparative parallelized machine learning study evaluating ensemble decision trees against support vector
-            machines on high-dimensional clinical diagnostics, demonstrating statistically significant accuracy
-            improvements (<em>p</em> &lt; 0.05).
+          <p class="paper-authors">
+            <strong>Ritaban Mitra</strong>, T. Rajendran &mdash;
+            <em>Advances in Parallel Computing Algorithms, Tools and Paradigms</em>, Vol. 41, pp. 530&ndash;536
           </p>
-          <div class="pub-links">
-            <a href="https://journals.sagepub.com/doi/pdf/10.3233/APC220075"
-              target="_blank" rel="noopener noreferrer">[PDF]</a>
-            <a href="https://www.researchgate.net/publication/366052737_Efficient_Prediction_of_Stroke_Patients_Using_Random_Forest_Algorithm_in_Comparison_to_Support_Vector_Machine"
-              target="_blank" rel="noopener noreferrer">[ResearchGate]</a>
-            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Gs8GtAUAAAAJ&amp;citation_for_view=Gs8GtAUAAAAJ:u5HHmVD_uO8C"
-              target="_blank" rel="noopener noreferrer">[Google Scholar]</a>
+          <p class="paper-takeaway">
+            Evaluates parallelized ensemble decision trees against support vector machine kernels on high-dimensional
+            clinical diagnostics under parallel compute constraints.
+          </p>
+          <div class="metrics-row">
+            <span class="metric-chip">94.61% vs 93.91% Accuracy</span>
+            <span class="metric-chip">p = 0.015</span>
+            <span class="metric-chip">11 Citations</span>
           </div>
-        </li>
-      </ol>
+          <div class="btn-row">
+            <a href="https://journals.sagepub.com/doi/pdf/10.3233/APC220075" target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary">PDF</a>
+            <a href="https://doi.org/10.3233/APC220075" target="_blank" rel="noopener noreferrer" class="btn">DOI</a>
+            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Gs8GtAUAAAAJ&amp;citation_for_view=Gs8GtAUAAAAJ:u5HHmVD_uO8C"
+              target="_blank" rel="noopener noreferrer" class="btn">Google Scholar</a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Selected Systems & Open Source -->
-    <section id="projects">
-      <h2>Selected Systems &amp; Code</h2>
-      <ul class="plain-list">
-        <li>
-          <strong>modern-ai-infra</strong> &mdash;
-          Distributed PyTorch / TorchTitan benchmarking harness for 3D parallelism, pipeline schedules, and fused
-          Triton kernels.
-          <span class="inline-links">
-            <a href="https://github.com/Ritabanm/modern-ai-infra" target="_blank" rel="noopener noreferrer">[Code]</a>
-          </span>
-        </li>
-        <li>
-          <strong>bridgedata-openvla-generalization</strong> &mdash;
-          Cross-embodiment generalization benchmarks and batched inference latency profiler for Vision-Language-Action
-          policies.
-          <span class="inline-links">
-            <a href="https://github.com/Ritabanm/bridgedata-openvla-generalization" target="_blank"
-              rel="noopener noreferrer">[Code]</a>
-          </span>
-        </li>
-        <li>
-          <strong>OpenAI-Agent-Security</strong> &mdash;
-          Threat simulation framework and runtime containment sandbox for autonomous agents executing multi-step tool
-          calls.
-          <span class="inline-links">
-            <a href="https://github.com/Ritabanm/OpenAI-Agent-Security" target="_blank"
-              rel="noopener noreferrer">[Code]</a>
-          </span>
-        </li>
-        <li>
-          <strong>Hardware-programming-C</strong> &mdash;
-          Bare-metal register-level peripheral driver library (GPIO, UART, SPI, DMA, timers) for ARM Cortex-M
-          microcontrollers in C.
-          <span class="inline-links">
-            <a href="https://github.com/Ritabanm/Hardware-programming-C" target="_blank"
-              rel="noopener noreferrer">[Code]</a>
-          </span>
-        </li>
-        <li>
-          <strong>SynthArch-RL</strong> &mdash;
-          Browser-native Q-Learning planner modeling distributed system architecture SLA vs. cost tradeoffs as an MDP.
-          <span class="inline-links">
-            <a href="https://github.com/Ritabanm/SynthArch-RL" target="_blank" rel="noopener noreferrer">[Code]</a>
-            <a href="https://ritabanm.github.io/SynthArch-RL/" target="_blank" rel="noopener noreferrer">[Demo]</a>
-          </span>
-        </li>
-        <li>
-          <strong>Other utilities</strong> &mdash;
-          <a href="https://github.com/Ritabanm/texit-pdf" target="_blank" rel="noopener noreferrer">texit-pdf</a>
-          (in-browser Markdown/LaTeX to PDF),
-          <a href="https://github.com/Ritabanm/DevSecops-toolkit" target="_blank"
-            rel="noopener noreferrer">DevSecops-toolkit</a>, and more on
-          <a href="https://github.com/Ritabanm?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.
-        </li>
-      </ul>
-    </section>
+    <!-- 3. Open Source Infrastructure -->
+    <section id="open-source" class="section">
+      <div class="section-header">
+        <h2>Open Source</h2>
+        <span class="section-meta">Upstream Ecosystems &amp; Runtimes</span>
+      </div>
 
-    <!-- Technical Background -->
-    <section id="skills">
-      <h2>Technical Background</h2>
-      <p class="compact-p">
-        <strong>Languages:</strong> C++, C, CUDA, Python, Rust, Go, Swift, Shell<br>
-        <strong>ML &amp; Systems:</strong> PyTorch, vLLM, TorchTitan, Triton, TensorRT-LLM, Apple MLX, Linux, Docker,
-        Kubernetes, Nsight
+      <p class="oss-intro">
+        Active contributor and systems benchmark author across open-source LLM serving, distributed training, and
+        cluster infrastructure ecosystems.
       </p>
+
+      <div class="ecosystem-grid">
+        <div class="eco-item">
+          <div class="eco-name">vLLM &amp; TensorRT-LLM</div>
+          <div class="eco-desc">Paged KV-cache allocators, speculative verification, and serving throughput</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-name">PyTorch &amp; TorchTitan</div>
+          <div class="eco-desc">3D parallelism, FSDP2, 1F1B pipeline schedules, and comm&ndash;compute overlap</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-name">Triton &amp; CUDA</div>
+          <div class="eco-desc">Fused LayerNorm/RoPE kernels and block-masked sparse attention primitives</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-name">Apple MLX &amp; Ollama</div>
+          <div class="eco-desc">Unified-memory local inference runtimes and quantized edge serving</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-name">NVIDIA &amp; Meta FAIR</div>
+          <div class="eco-desc">Nsight Systems/Compute profiling and distributed GPU cluster benchmarks</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-name">Kubernetes &amp; Linux</div>
+          <div class="eco-desc">Multi-node GPU orchestration, eBPF telemetry, and container runtimes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Systems Engineering -->
+    <section id="systems" class="section">
+      <div class="section-header">
+        <h2>Systems</h2>
+        <span class="section-meta">Selected Engineering &amp; Code</span>
+      </div>
+
+      <div class="systems-grid">
+        <article class="sys-card">
+          <div>
+            <div class="sys-head">
+              <h3 class="sys-title">
+                <a href="https://github.com/Ritabanm/modern-ai-infra" target="_blank"
+                  rel="noopener noreferrer">modern-ai-infra</a>
+              </h3>
+            </div>
+            <p class="sys-desc">
+              Distributed LLM scaling harness benchmarking 70B+ parameter partitioning across multi-GPU nodes:
+              AllReduce/AllGather overlap, 1F1B pipeline bubble minimization, and custom fused Triton LayerNorm and RoPE
+              kernels.
+            </p>
+          </div>
+          <div class="sys-footer">
+            <div class="tag-list">
+              <span class="tag">PyTorch</span>
+              <span class="tag">TorchTitan</span>
+              <span class="tag">Triton</span>
+              <span class="tag">3D Parallelism</span>
+            </div>
+            <div class="sys-links">
+              <a href="https://github.com/Ritabanm/modern-ai-infra" target="_blank" rel="noopener noreferrer">Code
+                &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div>
+            <div class="sys-head">
+              <h3 class="sys-title">
+                <a href="https://github.com/Ritabanm/bridgedata-openvla-generalization" target="_blank"
+                  rel="noopener noreferrer">bridgedata-openvla-generalization</a>
+              </h3>
+            </div>
+            <p class="sys-desc">
+              Cross-embodiment generalization harness and batched action-token inference latency profiler for
+              Vision-Language-Action (VLA) policies evaluated on BridgeData across visual domain shifts.
+            </p>
+          </div>
+          <div class="sys-footer">
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">OpenVLA</span>
+              <span class="tag">Inference Profiling</span>
+            </div>
+            <div class="sys-links">
+              <a href="https://github.com/Ritabanm/bridgedata-openvla-generalization" target="_blank"
+                rel="noopener noreferrer">Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div>
+            <div class="sys-head">
+              <h3 class="sys-title">
+                <a href="https://github.com/Ritabanm/OpenAI-Agent-Security" target="_blank"
+                  rel="noopener noreferrer">OpenAI-Agent-Security</a>
+              </h3>
+            </div>
+            <p class="sys-desc">
+              Runtime containment sandbox and threat simulation framework for multi-step autonomous agent tool loops,
+              implementing privilege de-escalation and payload inspection against indirect injection.
+            </p>
+          </div>
+          <div class="sys-footer">
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Sandboxing</span>
+              <span class="tag">Agent Runtimes</span>
+            </div>
+            <div class="sys-links">
+              <a href="https://github.com/Ritabanm/OpenAI-Agent-Security" target="_blank"
+                rel="noopener noreferrer">Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <div>
+            <div class="sys-head">
+              <h3 class="sys-title">
+                <a href="https://github.com/Ritabanm/Hardware-programming-C" target="_blank"
+                  rel="noopener noreferrer">Hardware-programming-C</a>
+              </h3>
+            </div>
+            <p class="sys-desc">
+              Bare-metal register-level peripheral driver library for ARM Cortex-M microcontrollers implementing
+              memory-mapped I/O, DMA controllers, GPIO/UART/SPI drivers, and interrupt service routines without HAL
+              overhead.
+            </p>
+          </div>
+          <div class="sys-footer">
+            <div class="tag-list">
+              <span class="tag">C</span>
+              <span class="tag">ARM Cortex-M</span>
+              <span class="tag">Bare-Metal</span>
+            </div>
+            <div class="sys-links">
+              <a href="https://github.com/Ritabanm/Hardware-programming-C" target="_blank"
+                rel="noopener noreferrer">Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. CV / Background -->
+    <section id="cv" class="section">
+      <div class="section-header">
+        <h2>Curriculum Vitae</h2>
+        <!-- Add assets/cv.pdf and update href to enable direct PDF download -->
+        <span class="section-meta">Education, Experience &amp; Stack</span>
+      </div>
+
+      <div class="cv-grid">
+        <div class="cv-label">Current Role</div>
+        <div class="cv-value">
+          <p><strong>ML Systems Engineering Lead</strong>, Duot Labs</p>
+          <p class="cv-sub">Leading cross-platform spatial and AI infrastructure, low-latency inference pipelines, and
+            systems engineering.</p>
+        </div>
+
+        <div class="cv-label">Education</div>
+        <div class="cv-value">
+          <p><strong>M.S. in Data Science</strong>, University at Buffalo (SUNY Buffalo)</p>
+        </div>
+
+        <div class="cv-label">Languages</div>
+        <div class="cv-value">
+          <p class="cv-sub">C++, C, CUDA, Python, Rust, Go, Swift, POSIX Shell</p>
+        </div>
+
+        <div class="cv-label">Systems &amp; ML</div>
+        <div class="cv-value">
+          <p class="cv-sub">PyTorch, vLLM, TorchTitan, Triton, TensorRT-LLM, Apple MLX, Linux (eBPF, io_uring),
+            Kubernetes, Docker, Nsight Systems / Compute</p>
+        </div>
+
+        <div class="cv-label">Full CV</div>
+        <div class="cv-value">
+          <div class="btn-row">
+            <a href="mailto:ritabanmitra709@gmail.com?subject=CV%20Request%20%E2%80%94%20Ritaban%20Mitra"
+              class="btn btn-primary">Request CV (PDF)</a>
+            <a href="https://scholar.google.com/citations?user=Gs8GtAUAAAAJ&amp;hl=en" target="_blank"
+              rel="noopener noreferrer" class="btn">Google Scholar</a>
+            <a href="https://github.com/Ritabanm" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-      <p>
-        Ritaban Mitra &middot; <a href="mailto:ritabanmitra709@gmail.com">ritabanmitra709@gmail.com</a>
-      </p>
+      <span>Ritaban Mitra &middot; <a href="mailto:ritabanmitra709@gmail.com">ritabanmitra709@gmail.com</a></span>
+      <span class="footer-mono">Updated Dec 2026</span>
     </footer>
 
   </main>

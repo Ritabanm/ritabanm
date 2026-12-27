@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference — Ritaban Mitra</title>
   <meta name="description"
-    content="Speculative Cache Line Puncturing (SCLP): a fine-grained in-place runtime memory-management primitive for speculative LLM inference.">
+    content="Speculative Cache Line Puncturing (SCLP): an in-place sub-block validity mask for KV-cache management in speculative LLM inference.">
 
   <!-- Google Scholar / Highwire Press Indexing Metadata -->
   <meta name="citation_title" content="Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference">
@@ -14,6 +14,12 @@
   <meta name="citation_publication_date" content="2026/12">
   <meta name="citation_pdf_url" content="https://ritabanm.github.io/ritabanm/papers/sclp.pdf">
   <meta name="citation_abstract_html_url" content="https://ritabanm.github.io/ritabanm/papers/sclp.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
 
   <script>
     (function () {
@@ -23,57 +29,78 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="../style.css?v=4.1">
+  <link rel="stylesheet" href="../style.css?v=5.0">
 </head>
 
 <body>
-  <main class="page">
-    <div class="header-top" style="margin-bottom: 1.25rem;">
-      <p class="links" style="margin: 0;"><a href="../">&larr; Back to Ritaban Mitra</a></p>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="../" class="nav-brand">&larr; Ritaban Mitra</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Paper navigation">
+          <a href="../#research">Research</a>
+          <a href="../#systems">Systems</a>
+          <a href="../#cv">CV</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
     </div>
+  </header>
 
-    <header class="header">
+  <main class="page">
+    <section class="hero">
+      <div class="paper-top" style="margin-bottom: 0.5rem;">
+        <span class="badge">Preprint &middot; Dec 2026</span>
+      </div>
       <h1>Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference</h1>
-      <p class="subtitle">
-        <strong>Ritaban Mitra</strong><br>
-        Preprint &middot; December 2026
-      </p>
+      <p class="hero-subtitle">Ritaban Mitra</p>
 
-      <nav class="links" aria-label="Paper links">
-        <a href="sclp.pdf"><strong>[PDF]</strong></a>
-        <span class="sep">/</span>
-        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Gs8GtAUAAAAJ&citation_for_view=Gs8GtAUAAAAJ:Tyk-4Ss8FVUC"
-          target="_blank" rel="noopener noreferrer">[Google Scholar]</a>
-      </nav>
-    </header>
+      <div class="metrics-row">
+        <span class="metric-chip">&minus;48.2% Active KV Memory</span>
+        <span class="metric-chip">+12.7% Acceptance Rate (RULER, p &lt; 0.001)</span>
+        <span class="metric-chip">&Delta;PPL &lt; 0.02</span>
+        <span class="metric-chip">Qwen-2.5 7B/1.5B &middot; A40 / A100 / H100</span>
+      </div>
 
-    <section>
-      <h2>Abstract</h2>
-      <p>
-        Long-context speculative inference frequently suffers from severe memory bottlenecks caused by rapidly
-        expanding Key-Value (KV) cache footprints. Existing eviction and quantization strategies often introduce
-        intra-cache fragmentation or disrupt token-index alignment between draft and target models. In this paper, we
-        introduce <strong>Speculative Cache Line Puncturing (SCLP)</strong>, a fine-grained runtime memory-management
-        primitive tailored for speculative execution. Rather than evicting coarse blocks or reallocating memory, SCLP
-        applies an in-place sub-block validity mask to deactivate redundant attention states while strictly preserving
-        underlying tensor layouts and positional coordinate systems.
-      </p>
-      <p>
-        We evaluate SCLP using the Qwen-2.5 architecture (7B target with 1.5B draft) across three distinct hardware
-        tiers (NVIDIA A40, A100 SXM 80GB, and H100 SXM 80GB) using 500-sample evaluations across 5 independent random
-        seeds (2,500 cumulative evaluation prompts per benchmark). On short-context conversational flows (ShareGPT),
-        SCLP maintains low kernel overhead and yields an acceptance rate improvement of 53.2% vs. 42.9% (+10.3%,
-        <em>p</em> &lt; 0.001) while leaving short-context memory unperturbed; on long-context retrieval workloads
-        (RULER, 4k&ndash;16k tokens), SCLP achieves a sustained 48.2% reduction in active KV cache memory (0.334 GB vs.
-        0.651 GB per sequence at 4k context), preserves lossless target-distribution fidelity (&Delta;PPL &lt; 0.02),
-        and delivers a +12.7% boost in speculative acceptance rate (61.5% vs. 48.8%, <em>p</em> &lt; 0.001), nearly
-        doubling the analytical upper bound on concurrent serving batch capacity under fixed VRAM constraints.
-      </p>
+      <div class="btn-row">
+        <a href="sclp.pdf" class="btn btn-primary">Download PDF</a>
+        <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Gs8GtAUAAAAJ&amp;citation_for_view=Gs8GtAUAAAAJ:Tyk-4Ss8FVUC"
+          target="_blank" rel="noopener noreferrer" class="btn">Google Scholar</a>
+      </div>
     </section>
 
-    <section>
-      <h2>BibTeX</h2>
+    <section class="section">
+      <div class="section-header">
+        <h2>Abstract</h2>
+      </div>
+      <div class="abstract-text">
+        <p>
+          Long-context speculative inference frequently suffers from severe memory bottlenecks caused by rapidly
+          expanding Key-Value (KV) cache footprints. Existing eviction and quantization strategies often introduce
+          intra-cache fragmentation or disrupt token-index alignment between draft and target models. In this paper, we
+          introduce <strong>Speculative Cache Line Puncturing (SCLP)</strong>, a fine-grained runtime memory-management
+          primitive tailored for speculative execution. Rather than evicting coarse blocks or reallocating memory, SCLP
+          applies an in-place sub-block validity mask to deactivate redundant attention states while strictly preserving
+          underlying tensor layouts and positional coordinate systems.
+        </p>
+        <p>
+          We evaluate SCLP using the Qwen-2.5 architecture (7B target with 1.5B draft) across three distinct hardware
+          tiers (NVIDIA A40, A100 SXM 80GB, and H100 SXM 80GB) using 500-sample evaluations across 5 independent random
+          seeds (2,500 cumulative evaluation prompts per benchmark). On short-context conversational flows (ShareGPT),
+          SCLP maintains low kernel overhead and yields an acceptance rate improvement of 53.2% vs. 42.9% (+10.3%,
+          <em>p</em> &lt; 0.001) while leaving short-context memory unperturbed; on long-context retrieval workloads
+          (RULER, 4k&ndash;16k tokens), SCLP achieves a sustained 48.2% reduction in active KV cache memory (0.334 GB vs.
+          0.651 GB per sequence at 4k context), preserves lossless target-distribution fidelity (&Delta;PPL &lt; 0.02),
+          and delivers a +12.7% boost in speculative acceptance rate (61.5% vs. 48.8%, <em>p</em> &lt; 0.001), nearly
+          doubling the analytical upper bound on concurrent serving batch capacity under fixed VRAM constraints.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>BibTeX</h2>
+      </div>
       <pre class="bibtex">@misc{mitra2026sclp,
   title  = {Speculative Cache Line Puncturing: Granular Memory Reduction for LLM Inference},
   author = {Mitra, Ritaban},
@@ -84,9 +111,9 @@
     </section>
 
     <footer class="footer">
-      <p>
-        <a href="../">Ritaban Mitra</a> &middot; <a href="mailto:ritabanmitra709@gmail.com">ritabanmitra709@gmail.com</a>
-      </p>
+      <span><a href="../">Ritaban Mitra</a> &middot; <a
+          href="mailto:ritabanmitra709@gmail.com">ritabanmitra709@gmail.com</a></span>
+      <span class="footer-mono">Preprint &middot; Dec 2026</span>
     </footer>
   </main>
 
