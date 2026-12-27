@@ -218,21 +218,10 @@ a:hover {
 }
 
 .bio {
-  margin: 0 0 1.25rem;
+  margin: 0;
   font-size: 0.98rem;
   color: var(--text);
   max-width: 78ch;
-}
-
-.focus-line {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.focus-line strong {
-  color: var(--text);
-  font-weight: 600;
 }
 
 /* Sections */
