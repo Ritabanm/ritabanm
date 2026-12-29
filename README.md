@@ -13,4 +13,4 @@ I work on making large AI models run faster and use less memory across datacente
 * **Kernel-Level Optimization:** Custom **CUDA** and **Triton** kernels for reducing attention overhead, improving memory coalescing, and lowering tail latency.
 
 ### Core Stack
-`Python` · `C++` · `CUDA` · `Triton` · `PyTorch` · `vLLM` · `SGLang` · `Apple MLX` · `Linux` · `Docker`
+`Python` · `C++` · `CUDA` · `Triton` · `PyTorch` · `vLLM` · `SGLang` · `Apple MLX` · `Linux` · `Docker` `Llama.cpp`
